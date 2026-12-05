@@ -12,11 +12,11 @@ export const CONFIG = {
   apiBase: 'https://the-20th-key-api.audigital-games.workers.dev',
 
   // Firebase console → Project settings → General → Your apps → Web app → SDK setup and configuration.
-  firebase: {
-    apiKey: 'YOUR_FIREBASE_WEB_API_KEY',
-    authDomain: 'your-firebase-project-id.firebaseapp.com',
-    projectId: 'your-firebase-project-id',
-    appId: 'YOUR_FIREBASE_APP_ID',
+    firebase: {
+    apiKey: 'AIzaSyAHurhtb-qnzY7-XMdgAULfsnAOtW8sEug',
+    authDomain: 'the-20th-key.firebaseapp.com',
+    projectId: 'the-20th-key',
+    appId: '1:57426326538:web:57ca8e6e41150267535bf3',
   },
 
   // Optional: reCAPTCHA v3 site key for Firebase App Check (see SETUP.md, step 8). Leave empty to skip.
