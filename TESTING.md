@@ -1,4 +1,4 @@
-# Testing (Milestone 1)
+# Testing
 
 ## 1. Automated backend tests: run and passing
 
@@ -56,6 +56,49 @@ These need your Firebase project and Cloudflare account, so they could not run h
 | GitHub Pages and custom subdomain | SETUP.md steps 7 and 9; confirm HTTPS is enforced. |
 | Worker health | `https://<your-worker>/v1/health` returns `ok: true`. |
 
-## 4. Not yet applicable
+## 4. Milestone 2: expeditions, spells and tutorial
 
-Expeditions, spells, timers, penalties, leaderboard ranking, completion, certificate and the admin portal arrive in Milestones 2 to 6, with their tests.
+### Automated backend tests: run and passing
+
+`npm test` now runs **38 tests, all passing** (the 20 above plus 18 new):
+
+| Test | Covers (prompt §37) |
+|---|---|
+| Map is 15 × 15, twenty distinct locations, all reachable from H15 | All twenty locations reachable |
+| Question validation (four distinct options, one correct answer) | Admin question rules |
+| Four simultaneous "enter" requests: one expedition, one 2-coin charge | Duplicate jungle entry; multiple tabs |
+| Insufficient gold refused; unverified email refused | Insufficient balance |
+| Competition not started / ended refused | Competition window |
+| Blocked tiles refused; search only when standing on the location; refresh keeps the same ingredient; one search per expedition | Location selection and movement; refresh during cage discovery |
+| Reveal sends four options and no answer; refresh returns the same spell and deadline | Refresh during active spell; no answers in client data |
+| Option order differs across reveals | Answer option randomisation |
+| Correct answer: +1 coin, level, ingredient, key, explored location, exact recorded time, public profile; three duplicate submissions change nothing; explored location cannot be searched again | Correct answer reward; duplicate prevention |
+| Two simultaneous different answers resolve exactly once | Simultaneous submissions |
+| Wrong answer records exactly 16 s; ingredient, question and location return to the pools | Incorrect answer penalty |
+| Late answer and silent deadline both record exactly 15 s; a reconnecting player cannot answer afterwards | Timeout penalty; submission after deadline; reconnection after timeout |
+| Answer inside the 1 s grace counts, time capped at 15 s | Network grace |
+| Abandon before the spell: coins forfeited, no time; abandon during the spell: 16 s | Voluntary abandonment |
+| Fair-play signal recorded | Tab switching detection |
+| Missing question bank gives a clear message | Setup safety |
+| Full journey of twenty successes: no repeated ingredient, question or location; completion; no further expeditions or daily coins; title "The Creator of Divinity" | Completion after twenty spells |
+| State reports the active expedition; re-entering resumes without paying | Refresh during exploration |
+
+### Full browser playthrough: run and passing
+
+The website was driven in Chrome against the **real Worker code** running locally (with the in-memory database), at desktop and phone sizes. No JavaScript errors occurred. Results:
+
+- Registered a new explorer → prologue → **tutorial tour (9 steps)** → **practice spell** answered → laboratory.
+- Paid the Keeper (3 → 1 coins) → **jungle tips** → moved with the keyboard (H15 → H14) → tapped The Door to Nowhere (H10); pathfinding walked there → searched → **cage tip** → revealed the spell → answered correctly: *Spell Successful, 3.37 s, +1 coin, 1 of 20*. Laboratory showed 2 coins and the lit Circle slot; the Keyring listed the key.
+- Second expedition to The Altar of the First Light (O15) → wrong answer: *Spell Backfired, 16.00 s*. The Keeper then said "The jungle took nothing from you…".
+- Third expedition → revealed a spell → **reloaded the page**: the same question and deadline returned → let it run out: *Spell Faded, 15.00 s*.
+- Hourglass: total 34.37 s, average 34.37 s, 1 broken, 2 failed or faded.
+- Phone: laboratory, Keeper, on-screen arrows, tap-to-walk, cage and spell all usable at 390 × 844. A spell that faded while away was shown once on the new device.
+
+### Still to verify by you
+
+| Check | How |
+|---|---|
+| Question import into your real Firestore | SETUP.md step 11 |
+| A real expedition on github.io | Pay the Keeper, search, cast a spell |
+| Two devices at once | Start an expedition on the phone, open the laboratory on the computer: it offers "Return to the jungle", and the Keeper does not charge again |
+| Firestore usage after a day of play | Firebase → Firestore → Usage |

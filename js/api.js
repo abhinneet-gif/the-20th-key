@@ -66,4 +66,11 @@ export const Api = {
   checkName: (name) => api('/v1/names/check', { method: 'POST', body: { name }, authed: false }),
   coinHistory: (limit = 20) => api(`/v1/coins/history?limit=${limit}`),
   changeAvatar: (avatarId) => api('/v1/avatar', { method: 'POST', body: { avatarId } }),
+  enter: () => api('/v1/expedition/enter', { method: 'POST', body: {} }),
+  position: (expeditionId, { x, y }) => api('/v1/expedition/position', { method: 'POST', body: { expeditionId, x, y } }),
+  search: (expeditionId, locationId, { x, y }) => api('/v1/expedition/search', { method: 'POST', body: { expeditionId, locationId, x, y } }),
+  reveal: (expeditionId) => api('/v1/expedition/reveal', { method: 'POST', body: { expeditionId } }),
+  answer: (expeditionId, attemptId, optionId) => api('/v1/expedition/answer', { method: 'POST', body: { expeditionId, attemptId, optionId } }),
+  abandon: (expeditionId) => api('/v1/expedition/abandon', { method: 'POST', body: { expeditionId } }),
+  signal: (expeditionId, kind) => api('/v1/expedition/signal', { method: 'POST', body: { expeditionId, kind } }),
 };

@@ -1,0 +1,42 @@
+/* THE 20TH KEY — the spell */
+
+.spell { display: grid; place-items: center; background: radial-gradient(55% 45% at 50% 30%, rgba(107, 79, 168, 0.28), transparent 70%), linear-gradient(180deg, #080c1c, #04050a); transition: background 0.6s; }
+body.spell-urgent .spell { background: radial-gradient(55% 45% at 50% 30%, rgba(201, 120, 60, 0.28), transparent 70%), linear-gradient(180deg, #0f0a12, #04050a); }
+body.spell-critical .spell { background: radial-gradient(55% 45% at 50% 30%, rgba(226, 80, 80, 0.32), transparent 70%), linear-gradient(180deg, #140709, #04050a); }
+.spell-layout { width: min(100%, 860px); display: grid; justify-items: center; gap: 1rem; }
+.spell-practice { color: var(--gold-bright); font-family: var(--font-display); letter-spacing: 0.06em; }
+.spell-timer { position: relative; width: clamp(130px, 22vw, 180px); aspect-ratio: 1; }
+.spell-timer svg { width: 100%; height: 100%; overflow: visible; }
+.timer-core { fill: rgba(6, 7, 11, 0.7); stroke: rgba(201, 162, 75, 0.45); stroke-width: 2; }
+.trune { font-family: var(--font-rune); font-size: 19px; text-anchor: middle; dominant-baseline: central; fill: var(--candle); filter: drop-shadow(0 0 5px rgba(243, 208, 138, 0.9)); transition: fill 0.4s, opacity 0.6s, filter 0.6s; }
+.trune.is-out { opacity: 0.12; filter: none; fill: var(--silver); }
+body.spell-urgent .trune:not(.is-out) { fill: #f2a35c; filter: drop-shadow(0 0 6px rgba(242, 163, 92, 0.95)); }
+body.spell-critical .trune:not(.is-out) { fill: #ff7a6a; filter: drop-shadow(0 0 8px rgba(255, 122, 106, 1)); }
+.timer-number { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--font-display); font-size: clamp(2rem, 6vw, 2.8rem); color: var(--candle); }
+body.spell-critical .spell-timer { animation: unstable 0.25s linear infinite; }
+@keyframes unstable { 0%, 100% { transform: translate(0, 0); } 25% { transform: translate(-1px, 1px); } 75% { transform: translate(1px, -1px); } }
+
+.spell-area { width: 100%; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.spell-question { font-family: var(--font-text); font-weight: 600; letter-spacing: 0; text-align: center; font-size: clamp(1.4rem, 3.6vw, 2.1rem); line-height: 1.35; color: #fbf6e8; margin: 0 auto 1.5rem; max-width: 30ch; }
+.spell-options { display: grid; grid-template-columns: 1fr 1fr; gap: 0.85rem; }
+.inscription {
+  display: flex; align-items: center; gap: 0.9rem; text-align: left;
+  min-height: 64px; padding: 0.9rem 1.1rem; cursor: pointer;
+  font: inherit; font-size: clamp(1.1rem, 2.4vw, 1.3rem); color: #fbf6e8;
+  background: linear-gradient(180deg, rgba(27, 42, 92, 0.9), rgba(13, 22, 48, 0.95));
+  border: 1px solid rgba(201, 162, 75, 0.45); border-radius: var(--radius-m);
+  box-shadow: inset 0 0 18px rgba(201, 162, 75, 0.08);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.08s;
+}
+.inscription:hover:not(:disabled) { border-color: var(--candle); box-shadow: 0 0 18px rgba(243, 208, 138, 0.25), inset 0 0 18px rgba(243, 208, 138, 0.12); }
+.inscription:active:not(:disabled) { transform: scale(0.99); }
+.inscription:disabled { cursor: default; opacity: 0.55; }
+.inscription.is-chosen { opacity: 1; border-color: var(--candle); box-shadow: 0 0 24px rgba(243, 208, 138, 0.45); }
+.inscription__mark { font-family: var(--font-rune); color: var(--gold-bright); font-size: 1.3rem; width: 1.6rem; text-align: center; flex: none; }
+.spell-faded { text-align: center; color: var(--violet-soft); font-style: italic; }
+.spell-abandon { font-size: var(--step--1); color: var(--parchment-dim); margin-top: 0.5rem; }
+
+@media (max-width: 620px) {
+  .spell-options { grid-template-columns: 1fr; }
+  .spell-question { margin-bottom: 1rem; }
+}

@@ -58,6 +58,9 @@ try {
     import('./auth.js'),
     import('./laboratory.js'),
     import('./story.js'),
+    import('./expeditions.js'),
+    import('./tutorial.js'),
+    import('./content.js'),
   ]);
 } catch (e) {
   console.error(e);
@@ -67,7 +70,8 @@ try {
   throw e;
 }
 
-const [{ auth, sdk }, { Api }, authUi, lab, story] = modules;
+const [{ auth, sdk }, { Api }, authUi, lab, story, expeditions, { tutorial }, content] = modules;
+await content.loadContent();
 
 let state = null;
 const getState = () => state;
@@ -95,7 +99,27 @@ async function replayPrologue() {
   await enterLab(state, { greet: false });
 }
 
-lab.initLab({ getState, setState, refresh, replayPrologue });
+async function goLab({ greet = false } = {}) {
+  try {
+    const s = await refresh();
+    if (s.expedition) return expeditions.resumeExpedition(s.expedition);
+    await enterLab(s, { greet });
+  } catch (e) {
+    if (e.code === 'NETWORK') showOffline(true);
+    else whisper(e.message, { bad: true });
+  }
+}
+
+tutorial.init({ goLab });
+expeditions.initExpeditions({ getState, setState, refresh, goLab });
+lab.initLab({
+  getState,
+  setState,
+  refresh,
+  replayPrologue,
+  openKeeper: () => expeditions.openKeeper().catch((e) => whisper(e.message, { bad: true })),
+  resumeExpedition: (exp) => expeditions.resumeExpedition(exp),
+});
 
 await authUi.initAuthScreens({
   async onRegistered(s) {
@@ -103,6 +127,7 @@ await authUi.initAuthScreens({
     await story.playPrologue(); // the opening plays automatically only after first registration
     await enterLab(s, { greet: false });
     if (!s.explorer.emailVerified) whisper('Welcome, explorer. We have sent a link to confirm your email.');
+    tutorial.labTour();
   },
 });
 
@@ -129,7 +154,14 @@ async function route(user) {
       return;
     }
     showOffline(false);
+    state = s;
+    if (s.expedition) {
+      await expeditions.resumeExpedition(s.expedition);
+      return;
+    }
+    if (expeditions.maybeShowMissedOutcome(s)) return;
     await enterLab(s);
+    tutorial.labTour();
   } catch (e) {
     if (e.code === 'NETWORK') { showOffline(true); return; }
     if (e.code === 'UNAUTHENTICATED') { await sdk.signOut(auth); return; }
@@ -152,7 +184,7 @@ window.addEventListener('online', () => { showOffline(false); if (auth.currentUs
 
 // A new IST day may begin while the laboratory is open: refresh when the player returns to the tab.
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && state && state.registered) {
+  if (document.visibilityState === 'visible' && state && state.registered && document.body.dataset.screen === 'lab') {
     refresh()
       .then((s) => { if (s.daily.justClaimed > 0) whisper(`The Daily Offering: ${s.daily.justClaimed} Gold Coins have been added to your pouch.`); })
       .catch(() => {});

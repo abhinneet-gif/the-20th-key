@@ -1,0 +1,122 @@
+[
+  {
+    "id": "L01",
+    "name": "The Devil's Temple",
+    "coord": "C2",
+    "teaser": "A black temple whose doors were sealed from the inside."
+  },
+  {
+    "id": "L02",
+    "name": "Rainbow's End",
+    "coord": "M3",
+    "teaser": "Water falls upward here, and the rainbow finally touches the ground."
+  },
+  {
+    "id": "L03",
+    "name": "The Whispering Cave",
+    "coord": "B6",
+    "teaser": "The cave repeats words that no one has spoken yet."
+  },
+  {
+    "id": "L04",
+    "name": "The Witches' Cauldron",
+    "coord": "F4",
+    "teaser": "A cauldron the size of a pond, still warm after a thousand years."
+  },
+  {
+    "id": "L05",
+    "name": "The Tree of Immortality",
+    "coord": "I2",
+    "teaser": "Its roots drink from the stars that fall into the jungle."
+  },
+  {
+    "id": "L06",
+    "name": "The Graveyard of Gods",
+    "coord": "N7",
+    "teaser": "Stone giants lie where they fell, their eyes still open."
+  },
+  {
+    "id": "L07",
+    "name": "The Dragon's Nest",
+    "coord": "E1",
+    "teaser": "Shells larger than houses rest in a crown of scorched rock."
+  },
+  {
+    "id": "L08",
+    "name": "The Lake of Reflections",
+    "coord": "H6",
+    "teaser": "The lake shows faces that are not quite your own."
+  },
+  {
+    "id": "L09",
+    "name": "The Phantom Bridge",
+    "coord": "C10",
+    "teaser": "A bridge that is there only while nobody looks down."
+  },
+  {
+    "id": "L10",
+    "name": "The Forgotten Pyramid",
+    "coord": "L5",
+    "teaser": "Vines have swallowed every step but the last."
+  },
+  {
+    "id": "L11",
+    "name": "The Oracle's Shrine",
+    "coord": "F8",
+    "teaser": "Incense still rises before a throne that holds no one."
+  },
+  {
+    "id": "L12",
+    "name": "The Fountain of Eternity",
+    "coord": "K9",
+    "teaser": "Its water never quite reaches the basin."
+  },
+  {
+    "id": "L13",
+    "name": "The Valley of Shadows",
+    "coord": "B13",
+    "teaser": "Here your shadow walks a little ahead of you."
+  },
+  {
+    "id": "L14",
+    "name": "The Celestial Observatory",
+    "coord": "O2",
+    "teaser": "A bronze telescope aimed at a star that has not been born."
+  },
+  {
+    "id": "L15",
+    "name": "The Serpent's Lair",
+    "coord": "E12",
+    "teaser": "Coils of carved stone wind down into warm darkness."
+  },
+  {
+    "id": "L16",
+    "name": "The Garden of Sleeping Souls",
+    "coord": "J12",
+    "teaser": "Pale flowers sigh softly whenever someone dreams."
+  },
+  {
+    "id": "L17",
+    "name": "The Frozen Waterfall",
+    "coord": "N11",
+    "teaser": "A waterfall stopped mid-fall, humming like glass."
+  },
+  {
+    "id": "L18",
+    "name": "The Door to Nowhere",
+    "coord": "H10",
+    "teaser": "A carved door standing alone, with no wall around it."
+  },
+  {
+    "id": "L19",
+    "name": "The Ruins of Atlantis",
+    "coord": "L14",
+    "teaser": "Coral-crusted towers rise from soil that was once the sea."
+  },
+  {
+    "id": "L20",
+    "name": "The Altar of the First Light",
+    "coord": "O15",
+    "teaser": "The oldest stone in the jungle, warm as a living thing."
+  }
+]

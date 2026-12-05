@@ -1,4 +1,4 @@
-# The 20th Key: setup guide (Milestone 1)
+# The 20th Key: setup guide
 
 This guide connects the game to your own free services and publishes it on a subdomain of **audigital.in**. No step needs a credit card or billing account. If any screen asks you to upgrade or add billing, stop: you have taken a wrong turn.
 
@@ -156,7 +156,29 @@ node scripts/set-admin-claim.mjs /path/to/your-key.json you@example.com
 
 Sign out and back in for it to take effect. Administrators gain the Keeper's Chamber in Milestone 6.
 
-## Step 11: App Check (optional; read before enabling)
+## Step 11: Load the spells (question bank)
+
+Expeditions need questions. They are stored in Firestore in a collection browsers cannot read, so the answers never reach players.
+
+In the `the-20th-key-worker` folder, run (Windows Command Prompt, using your own key path):
+
+```
+node scripts/import-questions.mjs "C:\Users\rudra\Downloads\Abhilav\20thkey-private\firebase-key.json" private-data\seed-questions.json
+```
+
+You should see `Imported 20 questions (20 new, 0 changed, 0 unchanged)`.
+
+**To replace the temporary questions before launch**, edit `private-data/seed-questions.csv` in Excel or Google Sheets (keep the header row: `id,question,optionA,optionB,optionC,optionD,correct`, where `correct` is A, B, C or D), save it as CSV, and run the same command with `seed-questions.csv` instead. You can add more than twenty rows: every player still needs twenty correct spells, but a bigger pool means players see different questions.
+
+The script refuses to import anything with fewer than twenty questions, duplicate ids, repeated answers or a missing correct answer, and tells you exactly what to fix. Never put the file with live answers in the public website repository.
+
+## Updating to a new milestone
+
+1. **Worker:** copy the new milestone's Worker files over your existing `the-20th-key-worker` folder (keep `node_modules`), then run `npx wrangler deploy`.
+2. **Website:** in your GitHub repository, choose **Add file → Upload files**, drag in everything from the new website folder, and commit. Files with the same name are replaced. `js/config.js` in each delivery already contains your settings.
+3. Open the game and press **Ctrl+Shift+R** once to load the new version.
+
+## Step 12: App Check (optional; read before enabling)
 
 App Check adds a check that requests come from your real website. It uses Google reCAPTCHA, whose free tier without billing allows **10,000 checks per month** across your whole Google account. Beyond that, reCAPTCHA returns errors.
 
@@ -182,13 +204,14 @@ To try it in monitor mode: create a reCAPTCHA v3 key for your domains, register 
 | Cloudflare Worker CPU | 10 ms per request | Requests that exceed it fail. The Worker is designed to stay well inside this |
 | reCAPTCHA (only if App Check is on) | 10,000 checks per month | App Check tokens fail |
 
-**Milestone 1 usage estimate per player:**
+**Usage estimate per player:**
 
 - Registration: 3 reads, 5 writes, about 3 Worker requests.
-- Each visit to the laboratory: 2 reads, 1 Worker request. The first visit of the day adds 3 reads and 2 writes for the Daily Offering.
+- Each visit to the laboratory: 2 reads, 1 Worker request (plus 1 read if an expedition is under way). The first visit of the day adds 3 reads and 2 writes for the Daily Offering.
 - Opening the Golden Pouch: up to 20 reads.
+- **One expedition** (enter, a few position saves, search, reveal, answer): about 25 reads, 12 writes and 10 Worker requests. Positions are saved at most every 10 seconds while walking, not on every step.
 
-So 500 daily players use roughly 5,000 to 10,000 reads, 1,000 writes and 3,000 Worker requests a day: a small fraction of the free allowance. Later milestones will add estimates for expeditions and the leaderboard, which is designed to be read from a few summary documents rather than every player's profile.
+So 500 players each making 2 expeditions a day use roughly 35,000 reads, 13,000 writes and 15,000 Worker requests: inside the free allowance (50,000 reads, 20,000 writes, 100,000 requests). If the game grows beyond that, the first limit you will meet is Firestore writes; the game shows an error until the daily reset rather than charging anything.
 
 Watch your usage in **Firebase → Firestore → Usage** and **Cloudflare → Workers → the-20th-key-api → Metrics**.
 

@@ -2,7 +2,7 @@
 // Caches only the static shell so the game opens quickly and shows a reconnection screen offline.
 // It never touches API requests: spells, coins and questions are always fetched live.
 
-const VERSION = 'm1-1';
+const VERSION = 'm2-1';
 const SHELL = `t20k-shell-${VERSION}`;
 const ASSETS = [
   './',
@@ -14,6 +14,8 @@ const ASSETS = [
   'css/animations.css',
   'css/laboratory.css',
   'css/responsive.css',
+  'css/jungle.css',
+  'css/spells.css',
   'js/app.js',
   'js/config.js',
   'js/ui.js',
@@ -23,8 +25,18 @@ const ASSETS = [
   'js/story.js',
   'js/laboratory.js',
   'js/firebase-config.js',
+  'js/content.js',
+  'js/map-data.js',
+  'js/pathfinding.js',
+  'js/jungle.js',
+  'js/spells.js',
+  'js/expeditions.js',
+  'js/tutorial.js',
   'data/avatars.json',
   'data/story.json',
+  'data/ingredients.json',
+  'data/locations.json',
+  'data/dialogue.json',
   'assets/icons/icon.svg',
   'assets/icons/icon-192.png',
   'assets/icons/icon-512.png',

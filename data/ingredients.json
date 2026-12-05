@@ -1,0 +1,162 @@
+[
+  {
+    "id": "I01",
+    "name": "Tears of the Moon",
+    "essence": "Compassion",
+    "key": "Moonveil Key",
+    "color": "#dfe6f5",
+    "glyph": "tear"
+  },
+  {
+    "id": "I02",
+    "name": "Ashes of the Immortal Flame",
+    "essence": "Immortality",
+    "key": "Emberborn Key",
+    "color": "#ff8a3d",
+    "glyph": "flame"
+  },
+  {
+    "id": "I03",
+    "name": "Breath of the First Dawn",
+    "essence": "Life",
+    "key": "Aurora Key",
+    "color": "#ffd6a0",
+    "glyph": "dawn"
+  },
+  {
+    "id": "I04",
+    "name": "Heart of the Hollow Mountain",
+    "essence": "Strength",
+    "key": "Titan Key",
+    "color": "#c48a5a",
+    "glyph": "heart"
+  },
+  {
+    "id": "I05",
+    "name": "Echo of the Forgotten Gods",
+    "essence": "Divine Wisdom",
+    "key": "Oracle Key",
+    "color": "#e6c475",
+    "glyph": "rings"
+  },
+  {
+    "id": "I06",
+    "name": "Blood of the Celestial Serpent",
+    "essence": "Regeneration",
+    "key": "Serpentis Key",
+    "color": "#e0456b",
+    "glyph": "drop"
+  },
+  {
+    "id": "I07",
+    "name": "Dust of a Fallen Star",
+    "essence": "Cosmic Energy",
+    "key": "Astralis Key",
+    "color": "#f3e28a",
+    "glyph": "star"
+  },
+  {
+    "id": "I08",
+    "name": "Nectar of the Midnight Lotus",
+    "essence": "Purity",
+    "key": "Nocturne Key",
+    "color": "#a98be8",
+    "glyph": "lotus"
+  },
+  {
+    "id": "I09",
+    "name": "Shadow of the Unseen King",
+    "essence": "Concealment",
+    "key": "Umbra Key",
+    "color": "#7d83a8",
+    "glyph": "crown"
+  },
+  {
+    "id": "I10",
+    "name": "Feather of the Eternal Wind",
+    "essence": "Freedom",
+    "key": "Zephyr Key",
+    "color": "#bfe8ff",
+    "glyph": "feather"
+  },
+  {
+    "id": "I11",
+    "name": "Crystal of the Frozen Moment",
+    "essence": "Temporal Power",
+    "key": "Chronos Key",
+    "color": "#9fe3f0",
+    "glyph": "crystal"
+  },
+  {
+    "id": "I12",
+    "name": "Whisper of the Endless Ocean",
+    "essence": "Serenity",
+    "key": "Abyssal Key",
+    "color": "#4fa3e6",
+    "glyph": "wave"
+  },
+  {
+    "id": "I13",
+    "name": "Sand of the Unwritten Future",
+    "essence": "Foresight",
+    "key": "Destiny Key",
+    "color": "#e3c27a",
+    "glyph": "hourglass"
+  },
+  {
+    "id": "I14",
+    "name": "Thread of the Celestial Weaver",
+    "essence": "Fate",
+    "key": "Aether Key",
+    "color": "#d7b8ff",
+    "glyph": "thread"
+  },
+  {
+    "id": "I15",
+    "name": "Ember of the Dying Sun",
+    "essence": "Radiance",
+    "key": "Solstice Key",
+    "color": "#ff6a2a",
+    "glyph": "sun"
+  },
+  {
+    "id": "I16",
+    "name": "Dew of the Dreaming Tree",
+    "essence": "Consciousness",
+    "key": "Reverie Key",
+    "color": "#8fe3c0",
+    "glyph": "dew"
+  },
+  {
+    "id": "I17",
+    "name": "Fragment of the Broken Infinity",
+    "essence": "Limitlessness",
+    "key": "Paradox Key",
+    "color": "#a0f0ff",
+    "glyph": "infinity"
+  },
+  {
+    "id": "I18",
+    "name": "Silence of the First Void",
+    "essence": "Inner Balance",
+    "key": "Null Key",
+    "color": "#8a8fa8",
+    "glyph": "void"
+  },
+  {
+    "id": "I19",
+    "name": "Essence of the Nameless Spirit",
+    "essence": "Soul",
+    "key": "Ethereal Key",
+    "color": "#f5f0ff",
+    "glyph": "wisp"
+  },
+  {
+    "id": "I20",
+    "name": "The Unborn Spark",
+    "essence": "Divine Awakening",
+    "key": "Genesis Key",
+    "color": "#fff3b0",
+    "glyph": "spark"
+  }
+]

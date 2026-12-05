@@ -1,15 +1,16 @@
 // The Alchemist's Laboratory: a room of objects rather than a dashboard.
-// Milestone 1 brings the Golden Pouch, Daily Offering, Explorer's Mirror, Celestial Hourglass,
-// Alchemical Circle, Keyring, Grimoire and Rules to life. The Jungle Portal opens in Milestone 2,
-// the Chronicle in Milestone 4, and the Chamber of Genesis after the twentieth ingredient.
+// The Jungle Portal leads to the Keeper (Milestone 2). The Chronicle opens with the leaderboard
+// update, and the Chamber of Genesis after the twentieth ingredient.
 
 import { auth, sdk } from './firebase-config.js';
 import { Api, serverNow } from './api.js';
 import { avatarInfo, avatarSvg } from './avatars.js';
 import { radiogroupKeys } from './auth.js';
 import { busy, esc, formatDuration, formatSeconds, formatWhen, whisper } from './ui.js';
+import { ingredient, ingredientIndex, ingredientOrb, keySvg, location as locInfo } from './content.js';
+import { tutorial } from './tutorial.js';
 
-let ctx = null; // { getState, setState, replayPrologue }
+let ctx = null; // { getState, setState, refresh, replayPrologue, openKeeper, resumeExpedition }
 
 const TOTAL = 20;
 
@@ -63,10 +64,11 @@ function mirrorArt(avatarId) {
 function objects(state) {
   const p = state.progress;
   const e = state.explorer;
-  const lit = p.acquiredSlots || [];
+  const lit = (p.acquiredIngredients || []).map(ingredientIndex).filter((i) => i >= 0);
+  const verified = e.emailVerified;
   return {
     circle: { name: 'The Alchemical Circle', art: circleArt(lit), status: `${p.level} of ${TOTAL} essences` },
-    grimoire: { name: 'The Ancient Grimoire', art: ART.grimoire, status: 'The prologue rests within' },
+    grimoire: { name: 'The Ancient Grimoire', art: ART.grimoire, status: p.level ? `${p.level} legend${p.level === 1 ? '' : 's'} recorded` : 'The prologue rests within' },
     offering: {
       name: 'The Daily Offering',
       art: ART.offering,
@@ -78,13 +80,14 @@ function objects(state) {
     portal: {
       name: 'The Jungle Portal',
       art: ART.portal,
-      status: e.emailVerified ? 'The Keeper has not yet arrived' : 'Confirm your email to unseal',
-      sealed: true,
+      status: !verified ? 'Confirm your email to unseal' : state.expedition ? 'Your expedition is waiting' : p.completed ? 'The jungle is quiet' : 'The Keeper awaits',
+      sealed: !verified,
+      ready: Boolean(state.expedition),
     },
     rules: { name: 'The Rules of the Expedition', art: ART.rules, status: 'Read before you go' },
     hourglass: { name: 'The Celestial Hourglass', art: ART.hourglass, status: `Level ${p.level}` },
     keyring: { name: 'The Keyring of Destiny', art: ART.keyring, status: `${p.level} of ${TOTAL} keys` },
-    chronicle: { name: 'The Chronicle of Alchemists', art: ART.chronicle, status: 'Its pages are still blank', sealed: true },
+    chronicle: { name: 'The Chronicle of Alchemists', art: ART.chronicle, status: 'Opens with the next update', sealed: true },
     genesis: {
       name: 'The Chamber of Genesis',
       art: ART.genesis,
@@ -127,6 +130,10 @@ function renderNotice(state) {
   if (s.maintenance) {
     n.innerHTML = '<p>The laboratory is being restored. Expeditions will reopen shortly.</p>';
     n.hidden = false;
+  } else if (state.expedition) {
+    n.innerHTML = `<p>Your expedition is still under way. The Keeper will not ask for coins again.</p>
+      <div class="actions"><button class="btn btn--gold" data-action="resume-expedition">Return to the jungle</button></div>`;
+    n.hidden = false;
   } else if (!state.explorer.emailVerified) {
     n.innerHTML = `<p>Confirm your email to unseal the Jungle Portal. We sent a link to <strong>${esc(auth.currentUser?.email || 'your inbox')}</strong>.</p>
       <div class="actions"><button class="btn btn--ghost" data-action="resend-verification">Send the link again</button>
@@ -157,16 +164,24 @@ function closeFolio() {
   if (folio().open) folio().close();
 }
 
+function ingredientList(ids = []) {
+  if (!ids.length) return '';
+  return `<ul class="essences">${ids.map((id) => { const i = ingredient(id); return i ? `<li><span class="orb-mini">${ingredientOrb(id)}</span><span><strong>${esc(i.name)}</strong><br><span class="quiet">Essence of ${esc(i.essence)}</span></span></li>` : ''; }).join('')}</ul>`;
+}
+
 const PANELS = {
   circle(state) {
     const p = state.progress;
     openFolio('The Alchemical Circle', `
       <div class="panel-circle">${circleArt(p.acquiredSlots || [])}</div>
       <p>Twenty slots wait in the stone, one for every essence of the vanished creature. When you free an ingredient from its cage, its slot will burn with light.</p>
-      <p class="quiet">${p.level === 0 ? 'Every slot is dark. The circle has not been fed for centuries.' : `${p.level} of ${TOTAL} slots are lit.`}</p>`);
+      <p class="quiet">${p.level === 0 ? 'Every slot is dark. The circle has not been fed for centuries.' : `${p.level} of ${TOTAL} slots are lit.`}</p>
+      ${ingredientList(p.acquiredIngredients)}`);
   },
 
-  grimoire() {
+  grimoire(state) {
+    const p = state.progress;
+    const explored = (p.exploredLocations || []).map((id) => locInfo(id)).filter(Boolean);
     openFolio('The Ancient Grimoire', `
       <section>
         <h3>The prologue</h3>
@@ -175,11 +190,15 @@ const PANELS = {
       </section>
       <section>
         <h3>Ingredient legends</h3>
-        <p class="quiet">No legends yet. Each ingredient you discover writes its own page here.</p>
+        ${p.acquiredIngredients && p.acquiredIngredients.length ? ingredientList(p.acquiredIngredients) : '<p class="quiet">No legends yet. Each ingredient you free writes its own page here.</p>'}
       </section>
       <section>
         <h3>Explored locations</h3>
-        <p class="quiet">The map is empty. Places you search will be recorded here.</p>
+        ${explored.length ? `<ul class="ledger">${explored.map((l) => `<li><span>${esc(l.name)}</span><span class="amt">${esc(l.coord)}</span><span class="when">${esc(l.teaser)}</span></li>`).join('')}</ul>` : '<p class="quiet">The map is empty. Places where you free an ingredient are recorded here.</p>'}
+      </section>
+      <section>
+        <h3>The tutorial</h3>
+        <button class="btn btn--ghost" data-action="replay-tutorial">Replay the tutorial</button>
       </section>`);
   },
 
@@ -307,6 +326,8 @@ const PANELS = {
         <li>Explorers rank first by ingredients acquired, then by lowest total recorded spell time.</li>
         <li>Walking, reading and choosing take no time from your score. Only spells do.</li>
       </ul>
+      <button class="btn btn--ghost" data-action="replay-tutorial">Replay the tutorial</button>
+      <button class="btn btn--ghost" data-action="practice-spell">Try a practice spell</button>
     </div>`);
   },
 
@@ -324,8 +345,10 @@ const PANELS = {
   },
 
   keyring(state) {
-    openFolio('The Keyring of Destiny', state.progress.level
-      ? `<p>${state.progress.level} Mystic Keys hang from the ring.</p>`
+    const ids = state.progress.acquiredIngredients || [];
+    openFolio('The Keyring of Destiny', ids.length
+      ? `<p>${ids.length} of ${TOTAL} Mystic Keys hang from the ring.</p>
+         <ul class="keys">${ids.map((id) => { const i = ingredient(id); return `<li><span class="key-art">${keySvg(id)}</span><span><strong>${esc(i.key)}</strong><br><span class="quiet">${esc(i.name)}</span></span></li>`; }).join('')}</ul>`
       : `<p>The ring is empty. Every spell you break forges a Mystic Key, and each key is shaped by the ingredient it freed.</p>`);
   },
 
@@ -380,11 +403,17 @@ export function initLab(context) {
 
   lab.addEventListener('click', (e) => {
     const obj = e.target.closest('[data-object]');
-    if (obj) { PANELS[obj.dataset.object](ctx.getState()); return; }
+    if (obj) {
+      const st = ctx.getState();
+      if (obj.dataset.object === 'portal' && st.explorer.emailVerified) { ctx.openKeeper(); return; }
+      PANELS[obj.dataset.object](st);
+      return;
+    }
     const act = e.target.closest('[data-action]');
     if (!act) return;
     if (act.dataset.action === 'check-verification') checkVerification(act);
     if (act.dataset.action === 'resend-verification') resendVerification(act);
+    if (act.dataset.action === 'resume-expedition') ctx.resumeExpedition(ctx.getState().expedition);
   });
 
   const d = folio();
@@ -396,6 +425,8 @@ export function initLab(context) {
       case 'close-folio': closeFolio(); break;
       case 'sign-out': closeFolio(); await sdk.signOut(auth); break;
       case 'replay-prologue': closeFolio(); await ctx.replayPrologue(); break;
+      case 'replay-tutorial': closeFolio(); tutorial.labTour(true); break;
+      case 'practice-spell': closeFolio(); tutorial.practice(); break;
       case 'check-verification': checkVerification(act); break;
       case 'resend-verification': resendVerification(act); break;
       default:

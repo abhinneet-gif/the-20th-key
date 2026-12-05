@@ -12,7 +12,7 @@ export const CONFIG = {
   apiBase: 'https://the-20th-key-api.audigital-games.workers.dev',
 
   // Firebase console → Project settings → General → Your apps → Web app → SDK setup and configuration.
-    firebase: {
+  firebase: {
     apiKey: 'AIzaSyAHurhtb-qnzY7-XMdgAULfsnAOtW8sEug',
     authDomain: 'the-20th-key.firebaseapp.com',
     projectId: 'the-20th-key',

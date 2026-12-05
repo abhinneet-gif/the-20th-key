@@ -1,13 +1,14 @@
 // Small UI helpers shared by every screen.
 
-const screens = ['boot', 'landing', 'auth', 'prologue', 'lab'];
+const screens = ['boot', 'landing', 'auth', 'prologue', 'lab', 'keeper', 'jungle', 'cage', 'spell', 'result'];
 
 export function showScreen(name) {
   for (const s of screens) {
     const el = document.getElementById(`screen-${s}`);
     if (el) el.hidden = s !== name;
   }
-  document.body.classList.toggle('indoors', name === 'lab' || name === 'prologue');
+  document.body.classList.toggle('indoors', !['boot', 'landing', 'auth'].includes(name));
+  document.body.dataset.screen = name;
   const target = document.getElementById(`screen-${name}`);
   const heading = target && target.querySelector('h1, h2:not([hidden])');
   if (heading && name !== 'landing') {

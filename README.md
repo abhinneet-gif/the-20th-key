@@ -11,13 +11,13 @@ This repository is the **public website**. It is plain HTML, CSS and JavaScript 
 | Milestone | Status |
 |---|---|
 | 1. Foundation: accounts, unique explorer names, email verification, Gold Coin economy, daily offering, laboratory shell, prologue, Security Rules, hosting | **Delivered** |
-| 2. Expedition core: Jungle Keeper, 15 × 15 map, location search, cages, spells with server timer, outcomes | Next |
-| 3. World and content: location stories, ingredient legends, cages, keys, final avatars, laboratory evolution, audio | |
-| 4. The Chronicle of Alchemists (leaderboard) and competition window | |
+| 2. Expedition core: Jungle Keeper, 15 × 15 map, location search, cages, spells with server timer, outcomes, tutorial | **Delivered** |
+| 3. The Chronicle of Alchemists (leaderboard) and competition window | Next (moved forward) |
+| 4. World and content: full location stories, ingredient legends, unique cages and keys, final avatars, laboratory evolution, audio | |
 | 5. Chamber of Genesis, Aetheryon revelation, certificate | |
 | 6. The Keeper's Chamber (admin portal) | |
 
-## What works in Milestone 1
+## What works
 
 - Landing page with the twenty-rune ring.
 - Registration in two steps: choose one of twelve alchemists, then sign the manuscript (explorer name, email, password, acceptance of terms).
@@ -28,6 +28,17 @@ This repository is the **public website**. It is plain HTML, CSS and JavaScript 
 - Gold Coins: 3 on registration (counting as that day's offering), 3 each IST day credited on the first visit, no back-pay, no maximum, a full ledger in the Golden Pouch. All coin changes happen on the server, exactly once, even with several tabs or devices.
 - The laboratory: Golden Pouch, Daily Offering (with countdown to the next IST midnight), Explorer's Mirror (change alchemist, account details, sign out), Celestial Hourglass, Alchemical Circle, Keyring, Grimoire, Rules. The Jungle Portal, Chronicle and Chamber of Genesis are present and sealed until their milestones.
 - Privacy Policy and Terms of Play pages; installable PWA shell; offline reconnection screen; reduced-motion support; keyboard navigation.
+
+**Milestone 2**
+
+- **The Jungle Keeper** with dialogue that changes with progress (first visit, after a failure, at 5, 10, 15 and 19 ingredients, out of gold, completion). Two coins open an expedition; refreshing never charges twice.
+- **The 15 × 15 jungle** (A–O, 1–15), the same for every player: forests, rivers, bridges, mountains, ruins, mushrooms, flowers and the twenty locations from the brief, all reachable from the entrance at H15. Walk with arrow keys or WASD, the on-screen arrows, or tap a tile to walk there. Zoom in and out; drag to pan on phones.
+- **Search and cage**: one search per expedition; a random ingredient you do not yet have appears in an enchanted cage. No clock runs while you read.
+- **Spells**: fifteen runes fade one per second around a numeric timer; four shuffled inscriptions; the first choice is final. The deadline is set by the server, with a 1-second network grace. Copying and the context menu are blocked on the question; leaving the tab is recorded.
+- **Outcomes**: success (ingredient, Mystic Key, +1 coin, recorded time), backfire (16 s), fade (15 s), abandoned spell (16 s) or abandoned expedition (coins forfeited, no time). The correct answer is never revealed.
+- **Resume anywhere**: refresh or close the browser at any stage and you return to the same place, the same cage or the same spell with the same deadline.
+- **Laboratory**: the Alchemical Circle lights each acquired ingredient, the Keyring shows your keys, the Grimoire lists legends and explored places, and the Hourglass shows level, total time and average score.
+- **Tutorial**: a nine-step guided tour of the laboratory on first visit, a practice spell that never counts, and one-time tips the first time you enter the jungle and find a cage. Replay any time from the Rules scroll or the Grimoire.
 
 ## Files
 
@@ -47,8 +58,18 @@ js/auth.js            registration, sign-in, recovery
 js/laboratory.js      the laboratory and its objects
 js/story.js           the prologue
 js/avatars.js         the twelve alchemists (placeholder SVG portraits)
+js/expeditions.js     Keeper, search, cage, outcome flow
+js/jungle.js          the map, sprite and movement
+js/pathfinding.js     tap-to-walk route finding
+js/map-data.js        the 15 × 15 terrain (identical copy lives in the Worker)
+js/spells.js          spell screen and rune timer
+js/tutorial.js        guided tour, practice spell, first-time tips
+js/content.js         ingredient, location and Keeper text; placeholder cage, orb and key art
 data/avatars.json     alchemist names and descriptions
 data/story.json       prologue text
+data/ingredients.json the twenty ingredients, essences and keys
+data/locations.json   the twenty locations and their short descriptions
+data/dialogue.json    the Keeper's lines
 assets/icons/         app icons
 ```
 

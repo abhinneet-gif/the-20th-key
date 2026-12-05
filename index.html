@@ -15,6 +15,8 @@
   <link rel="stylesheet" href="css/main.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/laboratory.css">
+  <link rel="stylesheet" href="css/jungle.css">
+  <link rel="stylesheet" href="css/spells.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
@@ -224,7 +226,104 @@
       </div>
     </section>
 
+    <!-- The Jungle Keeper -->
+    <section id="screen-keeper" class="screen keeper" hidden aria-label="The Jungle Keeper">
+      <div class="keeper-stage">
+        <div class="keeper-figure" aria-hidden="true"></div>
+        <div class="keeper-talk">
+          <p class="keeper-name">The Jungle Keeper</p>
+          <p class="keeper-line" aria-live="polite"></p>
+          <p class="keeper-note"></p>
+          <div class="keeper-actions"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The jungle map -->
+    <section id="screen-jungle" class="screen jungle" hidden aria-label="The jungle">
+      <header class="jungle-bar">
+        <span class="jungle-where" aria-live="polite"></span>
+        <span class="jungle-tools">
+          <button class="icon-btn" data-action="zoom-out" aria-label="Zoom out">−</button>
+          <button class="icon-btn" data-action="zoom-in" aria-label="Zoom in">+</button>
+          <button class="btn btn--quiet" data-action="abandon-expedition" aria-label="Leave the jungle"><span class="when-wide">Leave the jungle</span><span class="when-narrow">Leave</span></button>
+        </span>
+      </header>
+      <div class="jungle-viewport" tabindex="0" aria-label="Jungle map. Use arrow keys or W, A, S, D to walk.">
+        <div class="jungle-map"></div>
+      </div>
+      <div class="jungle-card" hidden></div>
+      <div class="dpad" aria-label="Walk">
+        <button data-move="up" aria-label="Walk north">▲</button>
+        <button data-move="left" aria-label="Walk west">◀</button>
+        <button data-move="down" aria-label="Walk south">▼</button>
+        <button data-move="right" aria-label="Walk east">▶</button>
+      </div>
+    </section>
+
+    <!-- Location discovery and enchanted cage -->
+    <section id="screen-cage" class="screen cage-screen" hidden aria-label="Enchanted cage">
+      <div class="cage-layout">
+        <div class="cage-story">
+          <p class="cage-place"></p>
+          <h2 class="cage-title"></h2>
+          <div class="cage-tale"></div>
+        </div>
+        <div class="cage-art"></div>
+        <div class="cage-info">
+          <h3 class="cage-ingredient"></h3>
+          <p class="cage-essence"></p>
+          <p class="cage-legend"></p>
+          <button class="btn btn--gold" data-action="reveal-spell">Reveal the Spell</button>
+          <p class="cage-hint">The clock starts only when you reveal the spell. You will have 15 seconds.</p>
+          <button class="link" data-action="abandon-expedition">Leave the cage and forfeit this expedition</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- The spell -->
+    <section id="screen-spell" class="screen spell" hidden aria-label="Break the Enchantment">
+      <div class="spell-layout">
+        <p class="spell-practice" hidden>Practice spell. This one does not count.</p>
+        <div class="spell-timer" role="timer" aria-live="off">
+          <svg viewBox="0 0 200 200" aria-hidden="true"><g class="timer-runes"></g><circle cx="100" cy="100" r="58" class="timer-core"/></svg>
+          <span class="timer-number" aria-hidden="true">15</span>
+          <span class="sr-only timer-sr"></span>
+        </div>
+        <div class="spell-area">
+          <h2 class="spell-question"></h2>
+          <div class="spell-options" role="group" aria-label="Choose an inscription"></div>
+        </div>
+        <button class="link spell-abandon" data-action="abandon-spell">Abandon the spell (records 16 seconds)</button>
+      </div>
+    </section>
+
+    <!-- Outcome -->
+    <section id="screen-result" class="screen result" hidden aria-label="Outcome">
+      <div class="result-layout">
+        <div class="result-art" aria-hidden="true"></div>
+        <h2 class="result-title"></h2>
+        <p class="result-line"></p>
+        <dl class="stat-list result-stats"></dl>
+        <button class="btn btn--gold" data-action="return-to-lab">Return to the laboratory</button>
+      </div>
+    </section>
+
   </main>
+
+  <!-- Tutorial coach -->
+  <div id="coach" class="coach" hidden>
+    <div class="coach-hole" aria-hidden="true"></div>
+    <div class="coach-card" role="dialog" aria-modal="true" aria-labelledby="coach-title">
+      <p class="coach-step"></p>
+      <h2 id="coach-title"></h2>
+      <p class="coach-text"></p>
+      <div class="coach-actions">
+        <button class="btn btn--quiet" data-coach="skip">Skip tutorial</button>
+        <button class="btn btn--gold" data-coach="next">Next</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Object panel -->
   <dialog id="folio" class="folio" aria-labelledby="folio-title">
@@ -235,6 +334,18 @@
       </header>
       <div class="folio__body"></div>
     </div>
+  </dialog>
+
+  <!-- Confirmation -->
+  <dialog id="confirm" class="confirm" aria-labelledby="confirm-title">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p></p>
+      <div class="row-actions">
+        <button class="btn btn--ghost" value="no"></button>
+        <button class="btn btn--gold" value="yes"></button>
+      </div>
+    </form>
   </dialog>
 
   <!-- Offline / connection -->
