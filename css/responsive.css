@@ -1,0 +1,29 @@
+/* THE 20TH KEY — small screens */
+
+@media (max-width: 860px) {
+  .lab-scene { grid-template-columns: 1fr 1fr; gap: 0.5rem 0.75rem; }
+  .lab-centre { grid-column: 1 / -1; order: -1; padding-top: 1rem; }
+  .lab-wall { display: contents; }
+  .lab-object--genesis { grid-column: 1 / -1; }
+  .lab-window { width: 44vw; top: 0; opacity: 0.35; }
+  .lab-object--circle .lab-object__art { width: min(72vw, 300px); }
+  .lab-object__art { width: 72px; height: 72px; }
+  .lab-object--portal .lab-object__art { width: 84px; height: 104px; }
+  .lab-object--genesis .lab-object__art { width: 80px; height: 96px; }
+}
+
+@media (max-width: 520px) {
+  .avatar-grid { grid-template-columns: repeat(3, 1fr); gap: 0.6rem; }
+  .avatar-grid--folio { grid-template-columns: repeat(3, 1fr); }
+  .row-actions .btn { flex: 1 1 auto; }
+  .lab-table { grid-template-columns: repeat(3, 1fr); gap: 0.25rem; padding: 0.75rem 0.25rem 0.5rem; }
+  .lab-object__name { font-size: 0.8rem; }
+  .lab-bar__title { display: none; }
+  .folio { width: 100vw; }
+  .folio__inner { border-left: 0; }
+  .hero { margin-top: -10vh; }
+}
+
+@media (min-width: 1400px) {
+  :root { --step-0: 1.2rem; }
+}

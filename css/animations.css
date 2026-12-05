@@ -1,0 +1,58 @@
+/* THE 20TH KEY — motion. The one orchestrated moment is the landing: twenty runes ignite in turn. */
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@keyframes rune-ignite {
+  0%   { opacity: 0.12; fill: var(--silver); filter: none; }
+  45%  { opacity: 1; fill: var(--candle); filter: drop-shadow(0 0 6px rgba(243, 208, 138, 0.95)); }
+  100% { opacity: 0.95; fill: var(--gold-bright); filter: drop-shadow(0 0 3px rgba(243, 208, 138, 0.6)); }
+}
+.ring-runes text { opacity: 0.12; }
+.is-awake .ring-runes text { animation: rune-ignite 0.9s ease-out forwards; animation-delay: calc(var(--i) * 110ms + 300ms); }
+
+@keyframes ring-turn { to { transform: rotate(360deg); } }
+.is-awake .ring-runes { transform-origin: 200px 200px; animation: ring-turn 240s linear 3s infinite; }
+
+@keyframes keyhole-wake { from { opacity: 0.3; } to { opacity: 1; } }
+.is-awake .keyhole { animation: keyhole-wake 1.2s ease-out 2.4s both; }
+.ring-glow { opacity: 0; transition: opacity 1.6s ease 2.4s; }
+.is-awake .ring-glow { opacity: 1; }
+
+.hero .title, .hero .hero-actions { opacity: 0; transform: translateY(8px); transition: opacity 1s ease, transform 1s ease; }
+.is-awake .title { opacity: 1; transform: none; transition-delay: 2.6s; }
+.is-awake .hero-actions { opacity: 1; transform: none; transition-delay: 3.1s; }
+
+@keyframes firefly {
+  0%   { opacity: 0; transform: translate(0, 0); }
+  20%  { opacity: 0.9; }
+  50%  { opacity: 0.3; transform: translate(var(--dx), var(--dy)); }
+  80%  { opacity: 0.85; }
+  100% { opacity: 0; transform: translate(calc(var(--dx) * -0.4), calc(var(--dy) * 1.4)); }
+}
+.firefly { animation: firefly var(--dur) ease-in-out var(--delay) infinite; }
+
+@keyframes line-in { to { opacity: 1; transform: none; } }
+
+@keyframes halo-in { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: none; } }
+
+@keyframes coin-rise {
+  0% { opacity: 0; transform: translateY(6px) scale(0.9); }
+  30% { opacity: 1; transform: translateY(-4px) scale(1.05); }
+  100% { opacity: 1; transform: none; }
+}
+.coin-gain { animation: coin-rise 0.9s ease-out; }
+
+@keyframes candle-flicker {
+  0%, 100% { opacity: 0.95; transform: scaleY(1); }
+  40% { opacity: 0.8; transform: scaleY(0.94); }
+  60% { opacity: 1; transform: scaleY(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; transition-delay: 0s !important; animation-delay: 0s !important; }
+  .firefly { display: none; }
+  .ring-runes text { opacity: 0.95; fill: var(--gold-bright); }
+  .hero .title, .hero .hero-actions, .ring-glow { opacity: 1; transform: none; }
+}
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; transition-delay: 0s !important; animation-delay: 0s !important; }
+html.reduce-motion .firefly { display: none; }

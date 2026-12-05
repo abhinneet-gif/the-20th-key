@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The 20th Key</title>
+  <meta name="description" content="A fantasy alchemy expedition. Twenty ingredients, twenty spells, twenty keys, one divine creation.">
+  <meta name="theme-color" content="#0d1630">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Runic&display=swap">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/laboratory.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Distant canopy and fireflies shared by the outdoor screens -->
+  <div class="sky" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="fireflies"></div>
+    <svg class="canopy" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice">
+      <path class="canopy-far" d="M0 210 C60 170 110 190 150 160 C190 130 230 170 270 150 C320 120 350 160 400 140 C450 110 500 150 540 130 C600 100 640 150 700 135 C760 115 800 150 850 128 C900 104 950 150 1000 138 C1060 120 1100 160 1150 140 C1200 118 1250 160 1300 142 C1350 124 1400 160 1440 150 L1440 320 L0 320 Z"/>
+      <path class="canopy-near" d="M0 260 C40 230 80 250 110 222 C140 196 170 236 210 214 C250 192 280 240 330 222 C380 200 410 250 470 232 C520 216 560 250 610 236 C660 222 690 258 740 240 C800 220 840 262 900 244 C950 228 990 262 1050 246 C1100 232 1140 266 1200 250 C1250 236 1300 266 1350 252 C1390 240 1420 258 1440 252 L1440 320 L0 320 Z"/>
+    </svg>
+  </div>
+
+  <main id="main">
+
+    <!-- Boot -->
+    <section id="screen-boot" class="screen screen--center" aria-live="polite">
+      <div class="boot-sigil" aria-hidden="true"></div>
+      <p class="quiet">Unrolling the manuscript…</p>
+    </section>
+
+    <!-- Landing -->
+    <section id="screen-landing" class="screen screen--center" hidden>
+      <div class="hero">
+        <svg class="rune-ring" viewBox="0 0 400 400" role="img" aria-label="A ring of twenty runes around a keyhole">
+          <defs>
+            <radialGradient id="keyglow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#f3d08a" stop-opacity=".55"/>
+              <stop offset="60%" stop-color="#c9a24b" stop-opacity=".12"/>
+              <stop offset="100%" stop-color="#c9a24b" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="200" cy="200" r="120" fill="url(#keyglow)" class="ring-glow"/>
+          <circle cx="200" cy="200" r="168" class="ring-line"/>
+          <circle cx="200" cy="200" r="132" class="ring-line ring-line--thin"/>
+          <g class="ring-runes"></g>
+          <path class="keyhole" d="M200 158 a22 22 0 0 1 13 39.8 L222 246 H178 L187 197.8 A22 22 0 0 1 200 158 Z"/>
+        </svg>
+        <h1 class="title">The 20th Key</h1>
+        <div class="hero-actions">
+          <button class="btn btn--gold" data-go="register">Begin the expedition</button>
+          <button class="btn btn--ghost" data-go="login">Sign in</button>
+        </div>
+      </div>
+      <footer class="landing-foot">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms of Play</a>
+      </footer>
+    </section>
+
+    <!-- Accounts -->
+    <section id="screen-auth" class="screen screen--center" hidden>
+      <div class="folio-page">
+        <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
+        <span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+
+        <!-- Register, step 1: alchemist -->
+        <div class="auth-mode" data-mode="register-avatar">
+          <h2 class="page-title">Choose your alchemist</h2>
+          <p class="lede">Every alchemist walks the jungle with the same gifts. Choose the one who feels like you. You can change later in the Explorer's Mirror.</p>
+          <div class="avatar-grid" role="radiogroup" aria-label="Alchemists"></div>
+          <p class="avatar-caption" aria-live="polite"></p>
+          <div class="row-actions">
+            <button class="btn btn--ghost" data-go="landing">Back</button>
+            <button class="btn btn--gold" data-action="avatar-next" disabled>Continue</button>
+          </div>
+        </div>
+
+        <!-- Register, step 2: details (also used to finish an account that has no explorer yet) -->
+        <form class="auth-mode" data-mode="register-details" novalidate>
+          <h2 class="page-title">Sign the manuscript</h2>
+          <div class="chosen-avatar">
+            <span class="chosen-avatar__art"></span>
+            <button type="button" class="link" data-action="change-avatar">Change alchemist</button>
+          </div>
+          <label class="field">
+            <span>Explorer name</span>
+            <input name="explorerName" autocomplete="nickname" maxlength="20" required spellcheck="false">
+            <small class="hint" data-hint="name">3–20 letters or numbers. Other explorers will see this name.</small>
+          </label>
+          <div class="when-new-account">
+            <label class="field">
+              <span>Email</span>
+              <input name="email" type="email" autocomplete="email" required>
+              <small class="hint">Never shown to other players.</small>
+            </label>
+            <label class="field">
+              <span>Password</span>
+              <span class="password-wrap">
+                <input name="password" type="password" autocomplete="new-password" minlength="8" required>
+                <button type="button" class="link reveal" data-action="toggle-password" aria-label="Show password">Show</button>
+              </span>
+              <small class="hint">At least 8 characters.</small>
+            </label>
+          </div>
+          <label class="check">
+            <input type="checkbox" name="acceptTerms" required>
+            <span>I accept the <a href="terms.html" target="_blank" rel="noopener">Terms of Play</a> and the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
+          </label>
+          <p class="form-error" role="alert"></p>
+          <div class="row-actions">
+            <button type="button" class="btn btn--ghost" data-action="details-back">Back</button>
+            <button type="submit" class="btn btn--gold">Create my explorer</button>
+          </div>
+        </form>
+
+        <!-- Sign in -->
+        <form class="auth-mode" data-mode="login" novalidate>
+          <h2 class="page-title">Return to the laboratory</h2>
+          <label class="field">
+            <span>Email</span>
+            <input name="email" type="email" autocomplete="email" required>
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <span class="password-wrap">
+              <input name="password" type="password" autocomplete="current-password" required>
+              <button type="button" class="link reveal" data-action="toggle-password" aria-label="Show password">Show</button>
+            </span>
+          </label>
+          <p class="form-error" role="alert"></p>
+          <div class="row-actions">
+            <button type="button" class="btn btn--ghost" data-go="landing">Back</button>
+            <button type="submit" class="btn btn--gold">Sign in</button>
+          </div>
+          <p class="aside-links">
+            <button type="button" class="link" data-go="reset">Forgot your password?</button>
+            <button type="button" class="link" data-go="register">New explorer? Begin here</button>
+          </p>
+        </form>
+
+        <!-- Password recovery -->
+        <form class="auth-mode" data-mode="reset" novalidate>
+          <h2 class="page-title">Recover your password</h2>
+          <p class="lede">Enter your email. If an explorer is registered with it, a recovery link will arrive shortly.</p>
+          <label class="field">
+            <span>Email</span>
+            <input name="email" type="email" autocomplete="email" required>
+          </label>
+          <p class="form-error" role="alert"></p>
+          <p class="form-ok" role="status"></p>
+          <div class="row-actions">
+            <button type="button" class="btn btn--ghost" data-go="login">Back to sign in</button>
+            <button type="submit" class="btn btn--gold">Send recovery link</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Prologue -->
+    <section id="screen-prologue" class="screen prologue" hidden aria-label="Prologue">
+      <div class="prologue-stage" data-mood="cosmos">
+        <div class="prologue-art" aria-hidden="true"></div>
+        <div class="prologue-text" aria-live="polite"></div>
+      </div>
+      <div class="prologue-controls">
+        <div class="prologue-progress" aria-hidden="true"></div>
+        <button class="btn btn--quiet" data-action="prologue-next">Continue</button>
+        <button class="btn btn--quiet" data-action="prologue-skip">Skip prologue</button>
+      </div>
+    </section>
+
+    <!-- Laboratory -->
+    <section id="screen-lab" class="screen lab" hidden aria-label="The Alchemist's Laboratory">
+      <header class="lab-bar">
+        <button class="lab-bar__who" data-object="mirror" aria-label="Open the Explorer's Mirror">
+          <span class="lab-bar__avatar"></span>
+          <span class="lab-bar__text">
+            <strong class="lab-bar__name"></strong>
+            <span class="lab-bar__title"></span>
+          </span>
+        </button>
+        <button class="lab-bar__coins" data-object="pouch" aria-label="Open the Golden Pouch">
+          <span class="coin" aria-hidden="true"></span>
+          <span class="lab-bar__coin-count">0</span>
+        </button>
+      </header>
+
+      <div class="lab-notice" hidden></div>
+
+      <div class="lab-scene" data-level-band="0">
+        <div class="lab-window" aria-hidden="true"><span class="lab-moon"></span></div>
+
+        <div class="lab-wall lab-wall--left">
+          <button class="lab-object" data-object="mirror"></button>
+          <button class="lab-object lab-object--portal" data-object="portal"></button>
+          <button class="lab-object" data-object="rules"></button>
+        </div>
+
+        <div class="lab-centre">
+          <button class="lab-object lab-object--circle" data-object="circle"></button>
+          <div class="lab-table">
+            <button class="lab-object" data-object="grimoire"></button>
+            <button class="lab-object" data-object="offering"></button>
+            <button class="lab-object" data-object="pouch"></button>
+          </div>
+        </div>
+
+        <div class="lab-wall lab-wall--right">
+          <button class="lab-object" data-object="hourglass"></button>
+          <button class="lab-object" data-object="keyring"></button>
+          <button class="lab-object" data-object="chronicle"></button>
+          <button class="lab-object lab-object--genesis" data-object="genesis"></button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Object panel -->
+  <dialog id="folio" class="folio" aria-labelledby="folio-title">
+    <div class="folio__inner">
+      <header class="folio__head">
+        <h2 id="folio-title"></h2>
+        <button class="folio__close" data-action="close-folio" aria-label="Close">×</button>
+      </header>
+      <div class="folio__body"></div>
+    </div>
+  </dialog>
+
+  <!-- Offline / connection -->
+  <div id="offline" class="offline" hidden role="alertdialog" aria-labelledby="offline-title">
+    <div>
+      <h2 id="offline-title">The path is lost</h2>
+      <p>The laboratory needs a connection to the jungle. Your progress is safe. Reconnect and the way will reopen.</p>
+      <button class="btn btn--gold" data-action="retry-connection">Try again</button>
+    </div>
+  </div>
+
+  <div id="whisper" class="whisper" role="status" aria-live="polite" hidden></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

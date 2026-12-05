@@ -1,0 +1,20 @@
+{
+  "prologue": [
+    { "mood": "cosmos",     "lines": ["Long before mankind learned to measure time, the heavens and the earth were connected by a creature whose existence maintained the balance between creation and destruction."] },
+    { "mood": "cosmos",     "lines": ["It possessed the wisdom of eternity, the strength of mountains and the soul of the stars."] },
+    { "mood": "ember",      "lines": ["But even divinity was not immune to greed."] },
+    { "mood": "ember",      "lines": ["When ancient rulers attempted to imprison the creature and claim its powers, the greatest alchemist of that era performed a forbidden ritual."] },
+    { "mood": "void",       "lines": ["The creature ceased to exist."] },
+    { "mood": "scatter",    "lines": ["Its essence was divided into twenty mystical ingredients and scattered throughout an enchanted wilderness."] },
+    { "mood": "ruin",       "lines": ["Centuries passed.", "Kingdoms fell.", "Civilizations disappeared."] },
+    { "mood": "ruin",       "lines": ["The story became a legend, and the legend became a myth."] },
+    { "mood": "void",       "lines": ["Until today."] },
+    { "mood": "manuscript", "lines": ["An ancient manuscript has found its way into your possession.", "It contains the instructions for a ritual believed to be impossible."] },
+    { "mood": "jungle",     "lines": ["Beyond the boundaries of the known world lies a jungle that appears on no map.", "Its trees remember the birth of the stars.", "Its rivers flow with forgotten memories."] },
+    { "mood": "jungle",     "lines": ["Twenty mystical ingredients remain imprisoned within its depths."] },
+    { "mood": "keeper",     "lines": ["The jungle is guarded by a mysterious Keeper.", "He demands neither loyalty nor sacrifice.", "Only two gold coins."] },
+    { "mood": "cage",       "lines": ["Each ingredient is imprisoned within an enchanted cage.", "Only the correct spell can break its enchantment."] },
+    { "mood": "runes",      "lines": ["Twenty ingredients.", "Twenty spells.", "Twenty keys.", "One divine creation."] },
+    { "mood": "dawn",       "lines": ["Your expedition begins."] }
+  ]
+}

@@ -1,0 +1,166 @@
+// THE 20TH KEY — application entry point: boot, session restoration and screen routing.
+
+import { showScreen, whisper } from './ui.js';
+
+const offline = document.getElementById('offline');
+
+function showOffline(on) {
+  offline.hidden = !on;
+}
+
+// ---------- landing atmosphere (runs before Firebase loads, so the first impression is instant) ----------
+
+const RUNES = 'ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗ'; // twenty Elder Futhark runes, one per ingredient
+
+function buildRuneRing() {
+  const g = document.querySelector('.ring-runes');
+  if (!g || g.childElementCount) return;
+  const chars = [...RUNES];
+  g.innerHTML = chars
+    .map((c, i) => {
+      const a = (i / chars.length) * Math.PI * 2 - Math.PI / 2;
+      const x = 200 + Math.cos(a) * 150;
+      const y = 200 + Math.sin(a) * 150;
+      return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" style="--i:${i}">${c}</text>`;
+    })
+    .join('');
+}
+
+function buildFireflies() {
+  const box = document.querySelector('.fireflies');
+  if (!box || box.childElementCount) return;
+  let html = '';
+  for (let i = 0; i < 16; i++) {
+    const left = 5 + Math.random() * 90;
+    const top = 45 + Math.random() * 50;
+    html += `<span class="firefly" style="left:${left}%;top:${top}%;--dx:${(Math.random() * 60 - 30).toFixed(0)}px;--dy:${(Math.random() * -50).toFixed(0)}px;--dur:${(7 + Math.random() * 7).toFixed(1)}s;--delay:${(Math.random() * 6).toFixed(1)}s"></span>`;
+  }
+  box.innerHTML = html;
+}
+
+function showLanding() {
+  buildRuneRing();
+  showScreen('landing');
+  const hero = document.querySelector('.hero');
+  requestAnimationFrame(() => hero.classList.add('is-awake'));
+}
+
+buildFireflies();
+buildRuneRing();
+
+// ---------- boot ----------
+
+let modules;
+try {
+  modules = await Promise.all([
+    import('./firebase-config.js'),
+    import('./api.js'),
+    import('./auth.js'),
+    import('./laboratory.js'),
+    import('./story.js'),
+  ]);
+} catch (e) {
+  console.error(e);
+  showScreen('boot');
+  document.querySelector('#screen-boot p').textContent = 'The manuscript could not be opened. Check your connection and reload the page.';
+  showOffline(true);
+  throw e;
+}
+
+const [{ auth, sdk }, { Api }, authUi, lab, story] = modules;
+
+let state = null;
+const getState = () => state;
+function setState(next) {
+  state = next;
+  if (state && state.registered) lab.renderLab(state);
+}
+
+async function refresh() {
+  const s = await Api.state();
+  setState(s);
+  return s;
+}
+
+async function enterLab(s, { greet = true } = {}) {
+  setState(s);
+  showScreen('lab');
+  if (greet && s.daily && s.daily.justClaimed > 0) {
+    whisper(`The Daily Offering: ${s.daily.justClaimed} Gold Coins have been added to your pouch.`);
+  }
+}
+
+async function replayPrologue() {
+  await story.playPrologue();
+  await enterLab(state, { greet: false });
+}
+
+lab.initLab({ getState, setState, refresh, replayPrologue });
+
+await authUi.initAuthScreens({
+  async onRegistered(s) {
+    state = s;
+    await story.playPrologue(); // the opening plays automatically only after first registration
+    await enterLab(s, { greet: false });
+    if (!s.explorer.emailVerified) whisper('Welcome, explorer. We have sent a link to confirm your email.');
+  },
+});
+
+document.addEventListener('click', (e) => {
+  const go = e.target.closest('[data-go]');
+  if (!go) return;
+  const where = go.dataset.go;
+  if (where === 'landing') showLanding();
+  else authUi.openAuth(where);
+});
+
+async function route(user) {
+  if (authUi.authFlowBusy()) return; // registration is driving the screens itself
+  if (!user) {
+    state = null;
+    showLanding();
+    return;
+  }
+  showScreen('boot');
+  try {
+    const s = await Api.state();
+    if (!s.registered) {
+      authUi.openCompleteRegistration();
+      return;
+    }
+    showOffline(false);
+    await enterLab(s);
+  } catch (e) {
+    if (e.code === 'NETWORK') { showOffline(true); return; }
+    if (e.code === 'UNAUTHENTICATED') { await sdk.signOut(auth); return; }
+    whisper(e.message, { bad: true });
+    showLanding();
+  }
+}
+
+sdk.onAuthStateChanged(auth, (user) => { route(user); });
+
+// ---------- connection handling ----------
+
+document.querySelector('[data-action="retry-connection"]').addEventListener('click', () => {
+  if (!navigator.onLine) return;
+  showOffline(false);
+  route(auth.currentUser);
+});
+window.addEventListener('offline', () => showOffline(true));
+window.addEventListener('online', () => { showOffline(false); if (auth.currentUser) refresh().catch(() => {}); });
+
+// A new IST day may begin while the laboratory is open: refresh when the player returns to the tab.
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && state && state.registered) {
+    refresh()
+      .then((s) => { if (s.daily.justClaimed > 0) whisper(`The Daily Offering: ${s.daily.justClaimed} Gold Coins have been added to your pouch.`); })
+      .catch(() => {});
+  }
+});
+
+// ---------- installable app ----------
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('service-worker.js').catch(() => {});
+}

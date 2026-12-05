@@ -1,0 +1,62 @@
+rules_version = '2';
+
+// THE 20TH KEY — Firestore Security Rules
+//
+// The Cloudflare Worker writes all game data with a service account, which bypasses these rules.
+// Browsers may only READ, and only what they are entitled to see. No client may write anything:
+// coins, levels, ingredients, questions, times, ranks and admin rights are all server-only.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
+
+    // Private account record (contains the email address): owner and administrators only.
+    match /users/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if false;
+    }
+
+    // Private progress (coins, level, times): owner and administrators only.
+    match /playerProgress/{uid} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if false;
+    }
+
+    // Coin history: owner and administrators only.
+    match /coinTransactions/{uid}/entries/{entryId} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if false;
+    }
+
+    // Public profile: name, avatar, level, time, title. Never contains email. Registered players only.
+    match /publicProfiles/{uid} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // Aggregated leaderboard documents (Milestone 4): registered players only.
+    match /leaderboard/{docId} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // Public game settings and announcements.
+    match /gameSettings/current {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /announcements/{id} {
+      allow read: if signedIn();
+      allow write: if false;
+    }
+
+    // Name registry, questions (with answers), expeditions, attempts and audit logs:
+    // no client access at all. Administrators work through the Worker.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,14 @@
+[
+  { "id": "moon-alchemist",    "name": "The Moon Alchemist",    "description": "Silver hair, midnight-blue robes and crescent ornaments traced with celestial marks." },
+  { "id": "forest-mystic",     "name": "The Forest Mystic",     "description": "Emerald robes woven with living leaves, glowing with the patience of old forests." },
+  { "id": "flame-weaver",      "name": "The Flame Weaver",      "description": "Crimson and gold robes that shed embers with every gesture." },
+  { "id": "celestial-scholar", "name": "The Celestial Scholar", "description": "Violet robes stitched with constellations no astronomer has named." },
+  { "id": "shadow-keeper",     "name": "The Shadow Keeper",     "description": "Dark robes, silver clasps and a quiet shadow that follows a step behind." },
+  { "id": "crystal-sorcerer",  "name": "The Crystal Sorcerer",  "description": "Iridescent garments ringed by slowly turning crystal shards." },
+  { "id": "ancient-wanderer",  "name": "The Ancient Wanderer",  "description": "Weathered travelling robes, a mystic staff and relics from a hundred roads." },
+  { "id": "dream-weaver",      "name": "The Dream Weaver",      "description": "Pastel celestial robes, luminous eyes and drifting motes of light." },
+  { "id": "storm-caller",      "name": "The Storm Caller",      "description": "Deep-blue garments that crackle faintly before the rain." },
+  { "id": "sun-guardian",      "name": "The Sun Guardian",      "description": "Radiant golden armour engraved with solar seals." },
+  { "id": "rune-architect",    "name": "The Rune Architect",    "description": "Engraved garments whose runes brighten when spoken to." },
+  { "id": "ethereal-seeker",   "name": "The Ethereal Seeker",   "description": "Pearlescent robes and a translucent aura, half here and half elsewhere." }
+]
