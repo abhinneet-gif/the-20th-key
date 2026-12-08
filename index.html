@@ -17,6 +17,7 @@
   <link rel="stylesheet" href="css/laboratory.css">
   <link rel="stylesheet" href="css/jungle.css">
   <link rel="stylesheet" href="css/spells.css">
+  <link rel="stylesheet" href="css/leaderboard.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
@@ -59,8 +60,7 @@
         </svg>
         <h1 class="title">The 20th Key</h1>
         <div class="hero-actions">
-          <button class="btn btn--gold" data-go="register">Begin the expedition</button>
-          <button class="btn btn--ghost" data-go="login">Sign in</button>
+          <button class="btn btn--gold" data-go="login">Enter the laboratory</button>
         </div>
       </div>
       <footer class="landing-foot">
@@ -75,62 +75,13 @@
         <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span>
         <span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
 
-        <!-- Register, step 1: alchemist -->
-        <div class="auth-mode" data-mode="register-avatar">
-          <h2 class="page-title">Choose your alchemist</h2>
-          <p class="lede">Every alchemist walks the jungle with the same gifts. Choose the one who feels like you. You can change later in the Explorer's Mirror.</p>
-          <div class="avatar-grid" role="radiogroup" aria-label="Alchemists"></div>
-          <p class="avatar-caption" aria-live="polite"></p>
-          <div class="row-actions">
-            <button class="btn btn--ghost" data-go="landing">Back</button>
-            <button class="btn btn--gold" data-action="avatar-next" disabled>Continue</button>
-          </div>
-        </div>
-
-        <!-- Register, step 2: details (also used to finish an account that has no explorer yet) -->
-        <form class="auth-mode" data-mode="register-details" novalidate>
-          <h2 class="page-title">Sign the manuscript</h2>
-          <div class="chosen-avatar">
-            <span class="chosen-avatar__art"></span>
-            <button type="button" class="link" data-action="change-avatar">Change alchemist</button>
-          </div>
-          <label class="field">
-            <span>Explorer name</span>
-            <input name="explorerName" autocomplete="nickname" maxlength="20" required spellcheck="false">
-            <small class="hint" data-hint="name">3–20 letters or numbers. Other explorers will see this name.</small>
-          </label>
-          <div class="when-new-account">
-            <label class="field">
-              <span>Email</span>
-              <input name="email" type="email" autocomplete="email" required>
-              <small class="hint">Never shown to other players.</small>
-            </label>
-            <label class="field">
-              <span>Password</span>
-              <span class="password-wrap">
-                <input name="password" type="password" autocomplete="new-password" minlength="8" required>
-                <button type="button" class="link reveal" data-action="toggle-password" aria-label="Show password">Show</button>
-              </span>
-              <small class="hint">At least 8 characters.</small>
-            </label>
-          </div>
-          <label class="check">
-            <input type="checkbox" name="acceptTerms" required>
-            <span>I accept the <a href="terms.html" target="_blank" rel="noopener">Terms of Play</a> and the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
-          </label>
-          <p class="form-error" role="alert"></p>
-          <div class="row-actions">
-            <button type="button" class="btn btn--ghost" data-action="details-back">Back</button>
-            <button type="submit" class="btn btn--gold">Create my explorer</button>
-          </div>
-        </form>
-
         <!-- Sign in -->
         <form class="auth-mode" data-mode="login" novalidate>
           <h2 class="page-title">Return to the laboratory</h2>
+          <p class="lede">The Keeper gives every explorer a username and a password. Enter yours to begin.</p>
           <label class="field">
-            <span>Email</span>
-            <input name="email" type="email" autocomplete="email" required>
+            <span>Username</span>
+            <input name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
           </label>
           <label class="field">
             <span>Password</span>
@@ -144,25 +95,23 @@
             <button type="button" class="btn btn--ghost" data-go="landing">Back</button>
             <button type="submit" class="btn btn--gold">Sign in</button>
           </div>
-          <p class="aside-links">
-            <button type="button" class="link" data-go="reset">Forgot your password?</button>
-            <button type="button" class="link" data-go="register">New explorer? Begin here</button>
-          </p>
+          <p class="aside-links"><span class="quiet">Forgotten your password? Ask the Keeper who gave you your account.</span></p>
         </form>
 
-        <!-- Password recovery -->
-        <form class="auth-mode" data-mode="reset" novalidate>
-          <h2 class="page-title">Recover your password</h2>
-          <p class="lede">Enter your email. If an explorer is registered with it, a recovery link will arrive shortly.</p>
-          <label class="field">
-            <span>Email</span>
-            <input name="email" type="email" autocomplete="email" required>
+        <!-- First sign-in: choose an alchemist -->
+        <form class="auth-mode" data-mode="setup" novalidate>
+          <h2 class="page-title">Choose your alchemist</h2>
+          <p class="lede">Welcome, <strong class="setup-name"></strong>. Every alchemist walks the jungle with the same gifts. Choose the one who feels like you; you can change later in the Explorer's Mirror.</p>
+          <div class="avatar-grid" role="radiogroup" aria-label="Alchemists"></div>
+          <p class="avatar-caption" aria-live="polite"></p>
+          <label class="check">
+            <input type="checkbox" name="acceptTerms" required>
+            <span>I accept the <a href="terms.html" target="_blank" rel="noopener">Terms of Play</a> and the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>
           </label>
           <p class="form-error" role="alert"></p>
-          <p class="form-ok" role="status"></p>
           <div class="row-actions">
-            <button type="button" class="btn btn--ghost" data-go="login">Back to sign in</button>
-            <button type="submit" class="btn btn--gold">Send recovery link</button>
+            <button type="button" class="btn btn--ghost" data-action="setup-signout">Sign out</button>
+            <button type="submit" class="btn btn--gold" data-action="setup-done" disabled>Enter the laboratory</button>
           </div>
         </form>
       </div>
@@ -199,6 +148,7 @@
 
       <div class="lab-notice" hidden></div>
 
+      <div class="lab-body">
       <div class="lab-scene" data-level-band="0">
         <div class="lab-window" aria-hidden="true"><span class="lab-moon"></span></div>
 
@@ -224,6 +174,31 @@
           <button class="lab-object lab-object--genesis" data-object="genesis"></button>
         </div>
       </div>
+
+      <aside class="home-chronicle" aria-labelledby="home-chronicle-title">
+        <h2 id="home-chronicle-title">The Chronicle of Alchemists</h2>
+        <p class="home-chronicle__me"></p>
+        <ol class="home-chronicle__list"></ol>
+        <button class="btn btn--ghost" data-object="chronicle">Open the Chronicle</button>
+      </aside>
+      </div>
+    </section>
+
+    <!-- The Chronicle of Alchemists -->
+    <section id="screen-chronicle" class="screen chronicle" hidden aria-labelledby="chronicle-title">
+      <header class="chronicle-head">
+        <button class="btn btn--quiet" data-action="chronicle-back">Back to the laboratory</button>
+        <h2 id="chronicle-title">The Chronicle of Alchemists</h2>
+        <div class="chronicle-tools">
+          <label class="sr-only" for="chronicle-search">Search for an explorer</label>
+          <input id="chronicle-search" type="search" placeholder="Search for an explorer" autocomplete="off">
+          <button class="btn btn--ghost" data-action="chronicle-me">Find me</button>
+          <button class="btn btn--ghost" data-action="chronicle-view" aria-pressed="false">Compact view</button>
+        </div>
+      </header>
+      <p class="chronicle-sub"></p>
+      <div class="chronicle-altar" aria-label="The three highest ranks"></div>
+      <div class="chronicle-tree"></div>
     </section>
 
     <!-- The Jungle Keeper -->

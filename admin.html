@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>The Keeper's Chamber — The 20th Key</title>
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+  <main class="admin-wrap">
+    <header class="admin-head">
+      <h1>The Keeper's Chamber</h1>
+      <p class="quiet">Create and look after explorer accounts.</p>
+      <button class="btn btn--quiet" id="admin-signout" hidden>Sign out</button>
+    </header>
+
+    <section id="admin-login" class="admin-card" hidden>
+      <h2>Sign in as the Keeper</h2>
+      <form id="admin-login-form" novalidate>
+        <label class="field"><span>Username</span><input name="username" autocomplete="username" autocapitalize="none" required></label>
+        <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+        <p class="form-error" role="alert"></p>
+        <button class="btn btn--gold" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <section id="admin-denied" class="admin-card" hidden>
+      <h2>This chamber is for the Keeper</h2>
+      <p>You are signed in, but this account is not an administrator. See SETUP.md, step 10, to grant administrator access.</p>
+    </section>
+
+    <div id="admin-main" hidden>
+      <section class="admin-card">
+        <h2>Create an explorer</h2>
+        <form id="create-form" class="create-grid" novalidate>
+          <label class="field"><span>Username</span><input name="username" maxlength="20" autocomplete="off" spellcheck="false" required>
+            <small class="hint" data-hint="name">3–20 letters, numbers, spaces, hyphens or underscores. Shown to other players.</small></label>
+          <label class="field"><span>Password</span>
+            <span class="password-wrap"><input name="password" autocomplete="new-password" minlength="8" required><button type="button" class="link reveal" data-action="generate">Generate</button></span>
+            <small class="hint">At least 8 characters.</small></label>
+          <label class="check"><input type="checkbox" name="admin"><span>Also an administrator</span></label>
+          <p class="form-error" role="alert"></p>
+          <button class="btn btn--gold" type="submit">Create explorer</button>
+        </form>
+        <div id="created" class="created" hidden></div>
+      </section>
+
+      <section class="admin-card">
+        <h2>Create many explorers at once</h2>
+        <p class="quiet">One explorer per line: <code>username,password</code>. Leave the password out to have one generated.</p>
+        <textarea id="bulk" rows="5" spellcheck="false" placeholder="Star Seeker,moonlight42&#10;River Sage"></textarea>
+        <div class="row-actions"><span></span><button class="btn btn--ghost" id="bulk-go">Create these explorers</button></div>
+        <div id="bulk-result" class="created" hidden></div>
+      </section>
+
+      <section class="admin-card">
+        <div class="list-head">
+          <h2>Explorers <span id="count" class="quiet"></span></h2>
+          <div class="list-tools">
+            <input id="filter" type="search" placeholder="Filter by username">
+            <button class="btn btn--ghost" id="refresh">Refresh</button>
+            <button class="btn btn--ghost" id="export">Export CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="players">
+            <thead><tr><th>Username</th><th>Status</th><th>Ingredients</th><th>Spell time</th><th>Coins</th><th>Expeditions</th><th>Fair-play flags</th><th>Created</th><th><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="admin-dialog" class="confirm">
+    <form method="dialog">
+      <h2></h2>
+      <div class="dialog-body"></div>
+      <p class="form-error" role="alert"></p>
+      <div class="row-actions">
+        <button class="btn btn--ghost" value="no">Cancel</button>
+        <button class="btn btn--gold" value="yes"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="whisper" class="whisper" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>

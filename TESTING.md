@@ -102,3 +102,43 @@ The website was driven in Chrome against the **real Worker code** running locall
 | A real expedition on github.io | Pay the Keeper, search, cast a spell |
 | Two devices at once | Start an expedition on the phone, open the laboratory on the computer: it offers "Return to the jungle", and the Keeper does not charge again |
 | Firestore usage after a day of play | Firebase → Firestore → Usage |
+
+
+## 5. Milestone 3: Keeper-made accounts, the Chronicle and 40 spells
+
+### Automated backend tests: run and passing
+
+`npm test` now runs **42 tests, all passing**. Registration tests were replaced by:
+
+| Test | Covers |
+|---|---|
+| The old registration endpoints are gone; an unknown login is "not registered" | No public sign-up |
+| A Keeper-made explorer starts with 3 coins, the welcome ledger entry and a Chronicle entry; first-visit setup requires terms and a valid alchemist | Account creation, setup |
+| Usernames unique ignoring capitals and separators; invalid names and short passwords refused; a failed creation leaves no login behind | Duplicate username prevention |
+| Three simultaneous creations of one username: exactly one succeeds | Concurrency |
+| Admin endpoints refuse non-administrators; the Keeper creates, resets a password, suspends (login disabled, removed from the Chronicle), reinstates and deletes (name freed for reuse) | Keeper's Chamber, unauthorised access |
+| Ranking: ingredients, then time; exact ties share a rank (1, 2, 2, 4); averages and titles | Leaderboard sorting, shared ranks, zero-level players |
+| The leaderboard lists every active explorer incl. level 0, with no private data | Leaderboard privacy |
+| A missing Chronicle entry is restored on the explorer's next visit | Self-healing |
+| Keepers are not ranked | Leaderboard |
+| Full journey with a 40-question pool: 20 correct spells clear the game | 40 questions, 20 to clear |
+| Each spell result and avatar change updates the Chronicle in the same transaction | Leaderboard consistency |
+
+### Browser playthrough: run and passing
+
+Driven in Chrome against the real Worker code (local in-memory database, stand-in for Firebase Authentication):
+
+- The Keeper signed in to `admin.html`, created **Rune Weaver**, then created **Star Seeker** and **River Sage** in one batch (a blank-ish line "x" was refused with a clear reason), and suspended River Sage.
+- Rune Weaver: wrong password refused; correct password → choose alchemist and accept terms → prologue → tutorial (its Chronicle step points at the home leaderboard) → laboratory showing "rank 1 of 2".
+- After one correct spell, the home view immediately showed "1 of 20 ingredients and 2.66 s"; the full Chronicle showed the altar, the tiers, search, Find me, expanded portrait and compact view.
+- River Sage (suspended) could not sign in. An ordinary explorer opening `admin.html` saw "This chamber is for the Keeper".
+- Phone (390 × 844): setup, laboratory with the leaderboard at the top, and the Chronicle all usable. No JavaScript errors.
+
+### Still to verify by you
+
+| Check | How |
+|---|---|
+| Public sign-up is off | Firebase → Authentication → Settings → User actions (SETUP step 2) |
+| Your Keeper account and the Keeper's Chamber | SETUP step 10 |
+| Creating an explorer from the Chamber on your live site | It needs the redeployed Worker |
+| 40 questions imported | SETUP step 11 |

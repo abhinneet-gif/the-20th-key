@@ -38,11 +38,15 @@ Allow about an hour the first time.
    - **Project ID** (for example `the-20th-key-ab12c`)
    - **Project number** (a long number)
 
-## Step 2: Switch on email sign-in
+## Step 2: Switch on sign-in, and switch off public sign-up
+
+Explorers never register themselves. You (the Keeper) create a username and password for each one. Behind the scenes each username becomes a private sign-in address such as `star-seeker@the-20th-key.firebaseapp.com`; it is never shown and never receives email.
 
 1. In the left menu: **Build → Authentication → Get started**.
 2. Under **Sign-in method**, choose **Email/Password**, turn on the first switch (not "Email link"), and save.
-3. Optional: under **Templates**, open each email template and set the sender name to *The 20th Key*. You can also edit the wording of the verification and password reset emails here.
+3. Under **Settings → User actions**, **untick "Enable create (sign-up)"** and save. This stops anyone creating an account from outside the game. Your Worker and scripts can still create accounts.
+
+Even if sign-up were left on, an account the Keeper did not create has no explorer records, so the game refuses it.
 
 ## Step 3: Create the database
 
@@ -120,12 +124,7 @@ Optional: put the Worker folder in a **separate private repository** so you have
 1. Firebase console → **Authentication → Settings → Authorized domains → Add domain**.
 2. Add `YOUR-GITHUB-USERNAME.github.io`.
 
-Now open the github.io address, register an explorer and confirm that:
-
-- the prologue plays after registration,
-- you arrive in the laboratory with **3 Gold Coins**,
-- a verification email arrives (check spam),
-- after clicking the email link, **I have confirmed it** removes the notice.
+Then create your own Keeper account (step 10) and sign in to check that everything works.
 
 ## Step 9: Move to your subdomain (when you have chosen it)
 
@@ -146,15 +145,28 @@ Replace `GAME_SUBDOMAIN` below with your choice, for example `key` for `key.audi
    - Firebase → **Authentication → Settings → Authorized domains**: add `GAME_SUBDOMAIN.audigital.in`
 6. When everything works on the subdomain, you may remove the github.io entries from `ALLOWED_ORIGINS` and the authorized domains.
 
-## Step 10: Make yourself an administrator (optional now, needed in Milestone 6)
+## Step 10: Create your Keeper account, then your explorers
 
-Register in the game with your own email first. Then, in the `the-20th-key-worker` folder:
+**Your own administrator account** (once). In the `the-20th-key-worker` folder:
 
 ```
-node scripts/set-admin-claim.mjs /path/to/your-key.json you@example.com
+node scripts/create-player.mjs "C:\Users\rudra\Downloads\Abhilav\20thkey-private\firebase-key.json" "Abhineet" "choose-a-strong-password" --admin
 ```
 
-Sign out and back in for it to take effect. Administrators gain the Keeper's Chamber in Milestone 6.
+Keepers are not ranked in the Chronicle. If you also want to play as an explorer, create a second, ordinary account for yourself.
+
+**Explorers.** Open `https://YOUR-GAME-ADDRESS/admin.html` (the Keeper's Chamber), sign in with your Keeper username and password, and:
+
+- **Create an explorer**: type a username, keep or change the generated password, and choose **Create explorer**. Copy the card it shows and send it privately to the explorer.
+- **Create many explorers at once**: one per line, `username,password` (leave the password out to have one generated).
+- **New password**: replaces a forgotten password immediately.
+- **Suspend / Reinstate**: a suspended explorer cannot sign in and leaves the Chronicle; their progress is kept.
+- **Delete**: removes the account, its progress and its Chronicle entry; the username becomes free again.
+- **Export CSV**: the list of explorers with their progress.
+
+You can also create explorers from the command line, singly as above (without `--admin`) or from a CSV file with a `username,password` header: `node scripts/create-player.mjs <key.json> --csv players.csv`.
+
+An account made before usernames existed (with an email address) still works: type the email address in the Username box.
 
 ## Step 11: Load the spells (question bank)
 
@@ -166,9 +178,11 @@ In the `the-20th-key-worker` folder, run (Windows Command Prompt, using your own
 node scripts/import-questions.mjs "C:\Users\rudra\Downloads\Abhilav\20thkey-private\firebase-key.json" private-data\seed-questions.json
 ```
 
-You should see `Imported 20 questions (20 new, 0 changed, 0 unchanged)`.
+You should see `Imported 40 questions`.
 
-**To replace the temporary questions before launch**, edit `private-data/seed-questions.csv` in Excel or Google Sheets (keep the header row: `id,question,optionA,optionB,optionC,optionD,correct`, where `correct` is A, B, C or D), save it as CSV, and run the same command with `seed-questions.csv` instead. You can add more than twenty rows: every player still needs twenty correct spells, but a bigger pool means players see different questions.
+The jungle holds **40 spells**. Each explorer needs **20 correct** to clear the game; a spell an explorer has broken never comes back to them, while failed ones can return. Different explorers therefore meet different questions.
+
+**To replace the temporary questions before launch**, edit `private-data/seed-questions.csv` in Excel or Google Sheets (keep the header row: `id,question,optionA,optionB,optionC,optionD,correct`, where `correct` is A, B, C or D; keep 40 rows with ids Q01–Q40), save it as CSV, and run the same command with `seed-questions.csv` instead.
 
 The script refuses to import anything with fewer than twenty questions, duplicate ids, repeated answers or a missing correct answer, and tells you exactly what to fix. Never put the file with live answers in the public website repository.
 
@@ -206,7 +220,8 @@ To try it in monitor mode: create a reCAPTCHA v3 key for your domains, register 
 
 **Usage estimate per player:**
 
-- Registration: 3 reads, 5 writes, about 3 Worker requests.
+- Creating an explorer: 2 reads, 6 writes.
+- Viewing the Chronicle: 1 read (shared by everyone for 10 seconds).
 - Each visit to the laboratory: 2 reads, 1 Worker request (plus 1 read if an expedition is under way). The first visit of the day adds 3 reads and 2 writes for the Daily Offering.
 - Opening the Golden Pouch: up to 20 reads.
 - **One expedition** (enter, a few position saves, search, reveal, answer): about 25 reads, 12 writes and 10 Worker requests. Positions are saved at most every 10 seconds while walking, not on every step.
@@ -223,7 +238,10 @@ Watch your usage in **Firebase → Firestore → Usage** and **Cloudflare → Wo
 |---|---|---|
 | "The path to the jungle is lost" on every screen | `apiBase` in `config.js` is wrong, or the site's address is missing from `ALLOWED_ORIGINS` | Check both, then `npx wrangler deploy` |
 | Sign-in fails with "auth/unauthorized-domain" in the browser console | The site's domain is not in Firebase's authorized domains | Step 8 / step 9.5 |
-| "Email sign-in is not switched on" | Email/Password is off | Step 2 |
+| "Sign-in is not switched on for this game yet" | Email/Password is off | Step 2 |
+| "This account has not been prepared by the Keeper" | The login exists in Firebase but was not made by the game | Delete it in Firebase → Authentication → Users and create it in the Keeper's Chamber |
+| Creating an explorer says "Firebase Authentication refused the change" | The Worker's key lacks the Firebase Authentication Admin role | Use the key from Firebase → Project settings → Service accounts (step 5); it has that role |
+| The Keeper's Chamber says the chamber is for the Keeper | Your account is not an administrator | Create it with `--admin`, or run `node scripts/set-admin-claim.mjs <key.json> "Username"`, then sign out and in |
 | "Your session has expired" straight after signing in | `FIREBASE_PROJECT_ID` in `wrangler.toml` does not match the web config | Fix it and redeploy |
 | Errors mentioning permission or 403 in `npx wrangler tail` | The service-account secret is missing or from another project | Repeat step 6.4 |
 | `/v1/health` works but registration fails | Firestore database not created, or created in a different project | Step 3 |
