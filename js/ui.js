@@ -1,6 +1,6 @@
 // Small UI helpers shared by every screen.
 
-const screens = ['boot', 'landing', 'auth', 'prologue', 'lab', 'keeper', 'jungle', 'cage', 'spell', 'result'];
+const screens = ['boot', 'landing', 'auth', 'prologue', 'lab', 'keeper', 'jungle', 'cage', 'spell', 'result', 'chronicle'];
 
 export function showScreen(name) {
   for (const s of screens) {

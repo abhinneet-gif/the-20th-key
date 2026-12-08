@@ -1,6 +1,6 @@
 // The Alchemist's Laboratory: a room of objects rather than a dashboard.
-// The Jungle Portal leads to the Keeper (Milestone 2). The Chronicle opens with the leaderboard
-// update, and the Chamber of Genesis after the twentieth ingredient.
+// The Jungle Portal leads to the Keeper, the Chronicle opens the leaderboard (also shown on the
+// laboratory's home view), and the Chamber of Genesis opens after the twentieth ingredient.
 
 import { auth, sdk } from './firebase-config.js';
 import { Api, serverNow } from './api.js';
@@ -9,8 +9,9 @@ import { radiogroupKeys } from './auth.js';
 import { busy, esc, formatDuration, formatSeconds, formatWhen, whisper } from './ui.js';
 import { ingredient, ingredientIndex, ingredientOrb, keySvg, location as locInfo } from './content.js';
 import { tutorial } from './tutorial.js';
+import { renderHomeChronicle } from './leaderboard.js';
 
-let ctx = null; // { getState, setState, refresh, replayPrologue, openKeeper, resumeExpedition }
+let ctx = null; // { getState, setState, refresh, replayPrologue, openKeeper, openChronicle, resumeExpedition }
 
 const TOTAL = 20;
 
@@ -65,7 +66,6 @@ function objects(state) {
   const p = state.progress;
   const e = state.explorer;
   const lit = (p.acquiredIngredients || []).map(ingredientIndex).filter((i) => i >= 0);
-  const verified = e.emailVerified;
   return {
     circle: { name: 'The Alchemical Circle', art: circleArt(lit), status: `${p.level} of ${TOTAL} essences` },
     grimoire: { name: 'The Ancient Grimoire', art: ART.grimoire, status: p.level ? `${p.level} legend${p.level === 1 ? '' : 's'} recorded` : 'The prologue rests within' },
@@ -80,14 +80,13 @@ function objects(state) {
     portal: {
       name: 'The Jungle Portal',
       art: ART.portal,
-      status: !verified ? 'Confirm your email to unseal' : state.expedition ? 'Your expedition is waiting' : p.completed ? 'The jungle is quiet' : 'The Keeper awaits',
-      sealed: !verified,
+      status: state.expedition ? 'Your expedition is waiting' : p.completed ? 'The jungle is quiet' : 'The Keeper awaits',
       ready: Boolean(state.expedition),
     },
     rules: { name: 'The Rules of the Expedition', art: ART.rules, status: 'Read before you go' },
     hourglass: { name: 'The Celestial Hourglass', art: ART.hourglass, status: `Level ${p.level}` },
     keyring: { name: 'The Keyring of Destiny', art: ART.keyring, status: `${p.level} of ${TOTAL} keys` },
-    chronicle: { name: 'The Chronicle of Alchemists', art: ART.chronicle, status: 'Opens with the next update', sealed: true },
+    chronicle: { name: 'The Chronicle of Alchemists', art: ART.chronicle, status: 'See where you stand' },
     genesis: {
       name: 'The Chamber of Genesis',
       art: ART.genesis,
@@ -122,6 +121,7 @@ export function renderLab(state) {
   }
 
   renderNotice(state);
+  renderHomeChronicle(state);
 }
 
 function renderNotice(state) {
@@ -133,11 +133,6 @@ function renderNotice(state) {
   } else if (state.expedition) {
     n.innerHTML = `<p>Your expedition is still under way. The Keeper will not ask for coins again.</p>
       <div class="actions"><button class="btn btn--gold" data-action="resume-expedition">Return to the jungle</button></div>`;
-    n.hidden = false;
-  } else if (!state.explorer.emailVerified) {
-    n.innerHTML = `<p>Confirm your email to unseal the Jungle Portal. We sent a link to <strong>${esc(auth.currentUser?.email || 'your inbox')}</strong>.</p>
-      <div class="actions"><button class="btn btn--ghost" data-action="resend-verification">Send the link again</button>
-      <button class="btn btn--gold" data-action="check-verification">I have confirmed it</button></div>`;
     n.hidden = false;
   } else {
     n.hidden = true;
@@ -260,11 +255,10 @@ const PANELS = {
       <section>
         <h3>Account</h3>
         <dl class="stat-list">
-          <dt>Email</dt><dd style="font-family:var(--font-text)">${esc(auth.currentUser?.email || '')}</dd>
-          <dt>Email confirmed</dt><dd>${e.emailVerified ? 'Yes' : 'Not yet'}</dd>
+          <dt>Username</dt><dd style="font-family:var(--font-text)">${esc(e.username || e.explorerName)}</dd>
           <dt>Joined</dt><dd style="font-family:var(--font-text)">${esc(formatWhen(e.joinedAtMs))}</dd>
         </dl>
-        <p class="quiet" style="margin-top:1rem">Your email is never shown to other explorers. To delete your account, write to ${esc('contact@audigital.in')}.</p>
+        <p class="quiet" style="margin-top:1rem">Need a new password? Ask the Keeper who gave you your account.</p>
         <button class="btn btn--ghost" data-action="sign-out">Sign out</button>
       </section>`, (root) => {
       const grid = root.querySelector('.avatar-grid');
@@ -289,17 +283,6 @@ const PANELS = {
     });
   },
 
-  portal(state) {
-    const verified = state.explorer.emailVerified;
-    openFolio('The Jungle Portal', verified
-      ? `<p>Roots have grown across the arch, and the air beyond smells of rain and old stone.</p>
-         <p>The Keeper has not yet taken his place at the gate. When he arrives, two Gold Coins will open the way into the jungle.</p>
-         <p class="quiet">Keep your coins. They will be waiting in your pouch.</p>`
-      : `<p>The portal stays sealed until you confirm your email address. This keeps the jungle fair: one explorer, one expedition.</p>
-         <button class="btn btn--gold" data-action="check-verification">I have confirmed it</button>
-         <button class="btn btn--ghost" data-action="resend-verification">Send the link again</button>`);
-  },
-
   rules(state) {
     const s = state.settings;
     openFolio('The Rules of the Expedition', `<div class="rules">
@@ -312,6 +295,7 @@ const PANELS = {
       <h3>Expeditions</h3>
       <ul>
         <li>Each expedition costs ${s.expeditionCost} coins and lets you search one of twenty locations.</li>
+        <li>Forty spells are hidden in the jungle. You need to break twenty of them to clear the game; a spell you have broken never returns.</li>
         <li>Every search reveals an enchanted cage holding one ingredient you do not yet have.</li>
         <li>Break the cage with the right spell to keep the ingredient and earn ${s.correctReward} coin back.</li>
       </ul>
@@ -352,11 +336,6 @@ const PANELS = {
       : `<p>The ring is empty. Every spell you break forges a Mystic Key, and each key is shaped by the ingredient it freed.</p>`);
   },
 
-  chronicle() {
-    openFolio('The Chronicle of Alchemists', `<p>A great tree of light will one day hold the portrait of every explorer, rising tier by tier with their progress.</p>
-      <p class="quiet">Its pages are still blank. The Chronicle opens once explorers begin returning from the jungle.</p>`);
-  },
-
   genesis(state) {
     const left = TOTAL - state.progress.level;
     openFolio('The Chamber of Genesis', `<p>A door of black stone, sealed with a ring of twenty dim points.</p>
@@ -366,37 +345,6 @@ const PANELS = {
 
 // ---------------- events ----------------
 
-async function checkVerification(button) {
-  busy(button, true);
-  try {
-    await auth.currentUser.reload();
-    await auth.currentUser.getIdToken(true);
-    await ctx.refresh();
-    if (ctx.getState().explorer.emailVerified) {
-      whisper('Email confirmed. The portal recognises you.');
-      closeFolio();
-    } else {
-      whisper('Not confirmed yet. Open the link in the email, then try again.', { bad: true });
-    }
-  } catch (e) {
-    whisper(e.message, { bad: true });
-  } finally {
-    busy(button, false);
-  }
-}
-
-async function resendVerification(button) {
-  busy(button, true);
-  try {
-    await sdk.sendEmailVerification(auth.currentUser, { url: location.origin + location.pathname });
-    whisper('A new confirmation link is on its way. Check your spam folder too.');
-  } catch (e) {
-    whisper(e.code === 'auth/too-many-requests' ? 'Links were sent recently. Wait a few minutes, then try again.' : e.message, { bad: true });
-  } finally {
-    busy(button, false);
-  }
-}
-
 export function initLab(context) {
   ctx = context;
   const lab = document.getElementById('screen-lab');
@@ -405,14 +353,13 @@ export function initLab(context) {
     const obj = e.target.closest('[data-object]');
     if (obj) {
       const st = ctx.getState();
-      if (obj.dataset.object === 'portal' && st.explorer.emailVerified) { ctx.openKeeper(); return; }
+      if (obj.dataset.object === 'portal') { ctx.openKeeper(); return; }
+      if (obj.dataset.object === 'chronicle') { ctx.openChronicle(); return; }
       PANELS[obj.dataset.object](st);
       return;
     }
     const act = e.target.closest('[data-action]');
     if (!act) return;
-    if (act.dataset.action === 'check-verification') checkVerification(act);
-    if (act.dataset.action === 'resend-verification') resendVerification(act);
     if (act.dataset.action === 'resume-expedition') ctx.resumeExpedition(ctx.getState().expedition);
   });
 
@@ -427,8 +374,6 @@ export function initLab(context) {
       case 'replay-prologue': closeFolio(); await ctx.replayPrologue(); break;
       case 'replay-tutorial': closeFolio(); tutorial.labTour(true); break;
       case 'practice-spell': closeFolio(); tutorial.practice(); break;
-      case 'check-verification': checkVerification(act); break;
-      case 'resend-verification': resendVerification(act); break;
       default:
     }
   });

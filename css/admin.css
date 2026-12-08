@@ -1,0 +1,32 @@
+/* THE 20TH KEY — the Keeper's Chamber (administration). Plain and practical on purpose. */
+body.admin { background: linear-gradient(180deg, #0d1630, #06070b); }
+.admin-wrap { width: min(100%, 1180px); margin: 0 auto; padding: 2rem 1rem 4rem; }
+.admin-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.5rem; margin-bottom: 1.5rem; }
+.admin-head h1 { color: var(--candle); font-size: var(--step-3); }
+.admin-head .btn { margin-left: auto; }
+.admin-card { background: rgba(22, 34, 74, 0.6); border: var(--hair); border-radius: var(--radius-m); padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+.admin-card h2 { color: var(--gold-bright); font-size: var(--step-1); margin-bottom: 0.75rem; }
+.create-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; align-items: start; }
+.create-grid .check, .create-grid .form-error, .create-grid .btn { grid-column: 1 / -1; justify-self: start; }
+.created { margin-top: 1rem; padding: 1rem; border-radius: 10px; border: 1px dashed rgba(243, 208, 138, 0.5); background: rgba(6, 7, 11, 0.4); }
+.created pre { white-space: pre-wrap; margin: 0 0 0.75rem; font-family: ui-monospace, Consolas, monospace; font-size: 0.95rem; }
+textarea#bulk, #filter, .dialog-body input { width: 100%; font: inherit; color: var(--parchment); background: rgba(6, 7, 11, 0.55); border: 1px solid rgba(200, 206, 219, 0.25); border-radius: var(--radius-s); padding: 0.7rem 0.85rem; }
+.list-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; align-items: center; }
+.list-tools { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.list-tools input { width: 220px; min-height: 44px; }
+.list-tools .btn { min-height: 44px; padding: 0.5rem 1rem; font-size: 0.85rem; }
+.table-wrap { overflow-x: auto; margin-top: 0.75rem; }
+table.players { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+.players th, .players td { text-align: left; padding: 0.55rem 0.6rem; border-bottom: 1px solid rgba(201, 162, 75, 0.15); white-space: nowrap; }
+.players th { font-family: var(--font-display); font-weight: 600; color: var(--gold-bright); font-size: 0.85rem; }
+.players td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.players .tag { display: inline-block; padding: 0.05rem 0.5rem; border-radius: 999px; font-size: 0.8rem; border: 1px solid currentColor; }
+.players .tag.suspended { color: var(--danger); }
+.players .tag.active { color: #9fd8b5; }
+.players .tag.admin { color: var(--candle); margin-left: 0.3rem; }
+.players .actions { display: flex; gap: 0.25rem; }
+.players .actions button { font: inherit; font-size: 0.85rem; background: none; border: 1px solid rgba(201, 162, 75, 0.45); color: var(--gold-bright); border-radius: 999px; padding: 0.3rem 0.7rem; cursor: pointer; }
+.players .actions button.danger { border-color: rgba(226, 135, 107, 0.6); color: var(--danger); }
+.dialog-body p { margin-bottom: 0.75rem; }
+@media (max-width: 700px) { .create-grid { grid-template-columns: 1fr; } }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

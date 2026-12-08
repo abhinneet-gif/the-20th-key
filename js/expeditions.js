@@ -2,7 +2,6 @@
 // Every step is decided by the Worker; a refresh at any point resumes exactly where the player was.
 
 import { Api } from './api.js';
-import { auth } from './firebase-config.js';
 import { cageSvg, dialogue, ingredient, ingredientOrb, keySvg, loadContent, location as locInfo } from './content.js';
 import { closeJungle, currentPosition, initJungle, openJungle } from './jungle.js';
 import { initSpells, startSpell } from './spells.js';
@@ -83,8 +82,6 @@ export async function openKeeper() {
     note.textContent = 'Your offering was already accepted. You will not pay again.';
   } else if (p.completed) {
     note.textContent = 'All twenty ingredients are yours.';
-  } else if (!s.explorer.emailVerified) {
-    note.textContent = 'Confirm your email address to pass the Keeper. The link is in your inbox.';
   } else if (s.settings.competitionPhase === 'upcoming') {
     note.textContent = `The jungle opens on ${new Date(s.settings.competitionStartMs).toLocaleString('en-IN', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Kolkata' })} IST.`;
   } else if (s.settings.competitionPhase === 'ended') {
@@ -325,10 +322,6 @@ export function initExpeditions(context) {
         whisper(r.resumed ? 'Your expedition continues.' : `The Keeper accepts your ${ctx.getState().settings.expeditionCost} coins. The way is open.`);
         await goJungle(r.expedition);
       } catch (err) {
-        if (err.code === 'EMAIL_NOT_VERIFIED') {
-          await auth.currentUser.reload().catch(() => {});
-          await auth.currentUser.getIdToken(true).catch(() => {});
-        }
         handleError(err);
       } finally {
         busy(b, false);

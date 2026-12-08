@@ -1,0 +1,85 @@
+/* THE 20TH KEY — the Chronicle of Alchemists */
+
+.chronicle {
+  padding: 0 0 3rem;
+  background:
+    radial-gradient(40% 60% at 50% 0%, rgba(243, 208, 138, 0.16), transparent 70%),
+    radial-gradient(70% 50% at 50% 100%, rgba(14, 90, 67, 0.35), transparent 70%),
+    linear-gradient(180deg, #0a1028, #05060c);
+}
+.chronicle-head { position: sticky; top: 0; z-index: 3; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 0.75rem; padding: 0.75rem clamp(0.75rem, 3vw, 2rem); background: rgba(8, 12, 28, 0.92); border-bottom: 1px solid rgba(201, 162, 75, 0.25); backdrop-filter: blur(4px); }
+.chronicle-head h2 { text-align: center; color: var(--candle); font-size: var(--step-1); }
+.chronicle-tools { display: flex; gap: 0.5rem; align-items: center; }
+.chronicle-tools input { font: inherit; color: var(--parchment); background: rgba(6, 7, 11, 0.6); border: 1px solid rgba(200, 206, 219, 0.25); border-radius: 999px; padding: 0.55rem 1rem; min-height: 44px; width: 220px; }
+.chronicle-tools .btn { min-height: 44px; padding: 0.5rem 1rem; font-size: 0.85rem; }
+.chronicle-sub { text-align: center; color: var(--parchment-dim); margin: 1.25rem 1rem 0; }
+
+/* altar */
+.chronicle-altar { text-align: center; margin: 1rem auto 1.5rem; padding: 0 1rem; }
+.chronicle-altar h3 { color: var(--gold-bright); font-size: 1rem; letter-spacing: 0.08em; margin-bottom: 1rem; }
+.altar-row { display: flex; justify-content: center; align-items: flex-end; gap: clamp(0.75rem, 4vw, 3rem); flex-wrap: wrap; }
+.altar-seat { display: grid; justify-items: center; gap: 0.25rem; width: 150px; padding: 1rem 0.5rem; border-radius: 16px; border: 1px solid transparent; background: radial-gradient(70% 60% at 50% 30%, rgba(255, 255, 255, 0.06), transparent 70%); }
+.altar-seat.aura-gold { padding-bottom: 2.2rem; }
+.altar-halo { width: 92px; height: 92px; border-radius: 50%; display: block; }
+.altar-halo svg { width: 100%; height: 100%; display: block; }
+.altar-seat.aura-gold .altar-halo { box-shadow: 0 0 0 3px #f3d08a, 0 0 40px rgba(243, 208, 138, 0.7); }
+.altar-seat.aura-silver .altar-halo { box-shadow: 0 0 0 3px #dfe6f5, 0 0 32px rgba(223, 230, 245, 0.55); }
+.altar-seat.aura-bronze .altar-halo { box-shadow: 0 0 0 3px #c98a55, 0 0 28px rgba(201, 138, 85, 0.55); }
+.altar-seat { box-shadow: none !important; }
+.altar-rank { font-family: var(--font-display); font-size: 0.85rem; }
+.altar-name { font-family: var(--font-display); color: var(--parchment); }
+.altar-stat { font-size: var(--step--1); color: var(--parchment-dim); }
+.altar-seat.is-me .altar-name::after { content: ' (you)'; color: var(--candle); }
+
+/* the celestial tree: tiers climb upward, the trunk runs through the middle */
+.chronicle-tree { position: relative; width: min(100%, 1180px); margin: 0 auto; padding: 0 1rem; display: grid; gap: 1.25rem; }
+.chronicle-tree::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 6px; transform: translateX(-50%); background: linear-gradient(180deg, rgba(243, 208, 138, 0.5), rgba(14, 90, 67, 0.6)); border-radius: 3px; filter: blur(0.5px); }
+.tier { position: relative; padding: 1rem; border-radius: 22px; background: radial-gradient(80% 100% at 50% 0%, rgba(107, 79, 168, 0.18), rgba(8, 12, 28, 0.6) 70%); border: 1px solid rgba(166, 144, 216, 0.25); }
+.tier__head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; position: relative; }
+.tier__num { font-family: var(--font-display); font-size: 1.6rem; color: var(--candle); width: 3rem; height: 3rem; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(243, 208, 138, 0.5); background: #0b1022; }
+.tier__label { font-family: var(--font-display); color: var(--gold-bright); line-height: 1.2; }
+.tier__label small { font-family: var(--font-text); color: var(--parchment-dim); font-style: italic; letter-spacing: 0; }
+.tier__portraits { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.75rem; position: relative; }
+
+.portrait { border-radius: 16px; background: linear-gradient(180deg, rgba(27, 42, 92, 0.92), rgba(10, 14, 32, 0.95)); border: 1px solid rgba(201, 162, 75, 0.3); }
+.portrait.is-me { outline: 2px solid var(--candle); box-shadow: 0 0 24px rgba(243, 208, 138, 0.35); }
+.portrait__main { all: unset; box-sizing: border-box; cursor: pointer; display: grid; justify-items: center; gap: 0.2rem; width: 100%; padding: 0.9rem 0.6rem; text-align: center; border-radius: 16px; }
+.portrait__main:focus-visible { box-shadow: var(--focus); }
+.portrait__avatar { width: 64px; height: 64px; border-radius: 50%; display: block; animation: float 6s ease-in-out infinite; }
+.portrait__avatar svg { width: 100%; height: 100%; display: block; }
+.portrait.aura-gold .portrait__avatar { box-shadow: 0 0 0 2px #f3d08a, 0 0 20px rgba(243, 208, 138, 0.6); }
+.portrait.aura-silver .portrait__avatar { box-shadow: 0 0 0 2px #dfe6f5, 0 0 16px rgba(223, 230, 245, 0.5); }
+.portrait.aura-bronze .portrait__avatar { box-shadow: 0 0 0 2px #c98a55, 0 0 16px rgba(201, 138, 85, 0.5); }
+.portrait.aura-gold, .portrait.aura-silver, .portrait.aura-bronze { box-shadow: none; color: inherit; }
+.portrait__rank { font-family: var(--font-display); font-size: 0.8rem; color: var(--gold-bright); }
+.portrait__name { font-family: var(--font-display); color: var(--parchment); font-size: 1rem; }
+.portrait__name em { color: var(--candle); font-style: normal; font-size: 0.8rem; }
+.portrait__title { font-style: italic; color: var(--parchment-dim); font-size: var(--step--1); }
+.portrait__stats { display: flex; gap: 0.75rem; font-size: var(--step--1); color: var(--candle); }
+.portrait__more { padding: 0 0.9rem 0.9rem; }
+.mini-dots { display: grid; grid-template-columns: repeat(10, 8px); gap: 3px; margin: 0.3rem 0; }
+.mini-dots i { width: 8px; height: 8px; border-radius: 50%; background: rgba(200, 206, 219, 0.15); }
+.mini-dots i.on { background: var(--candle); box-shadow: 0 0 5px rgba(243, 208, 138, 0.9); }
+
+/* compact view: an accessible ranked list */
+.chronicle.is-compact .chronicle-tree::before { display: none; }
+.chronicle.is-compact .tier { padding: 0.5rem; background: none; border: 0; }
+.chronicle.is-compact .tier__portraits { grid-template-columns: 1fr; gap: 0.3rem; }
+.chronicle.is-compact .portrait__main { grid-template-columns: 4.5rem 40px 1fr auto; justify-items: start; align-items: center; text-align: left; padding: 0.5rem 0.75rem; column-gap: 0.75rem; }
+.chronicle.is-compact .portrait__avatar { width: 40px; height: 40px; animation: none; grid-column: 2; grid-row: 1 / span 2; }
+.chronicle.is-compact .portrait__rank { grid-column: 1; grid-row: 1 / span 2; }
+.chronicle.is-compact .portrait__name { grid-column: 3; }
+.chronicle.is-compact .portrait__title { grid-column: 3; }
+.chronicle.is-compact .mini-dots { display: none; }
+.chronicle.is-compact .portrait__stats { grid-column: 4; grid-row: 1 / span 2; flex-direction: column; gap: 0; text-align: right; }
+
+@media (max-width: 760px) {
+  .chronicle-head { grid-template-columns: 1fr; text-align: center; }
+  .chronicle-head > .btn { justify-self: start; }
+  .chronicle-tools { flex-wrap: wrap; justify-content: center; }
+  .chronicle-tools input { width: 100%; }
+  .tier__portraits { grid-template-columns: repeat(2, 1fr); }
+  .chronicle-tree::before { left: 1.6rem; }
+  .altar-seat { width: 104px; }
+  .altar-halo { width: 72px; height: 72px; }
+}

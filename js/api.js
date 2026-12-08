@@ -62,8 +62,8 @@ export async function api(path, opts = {}) {
 
 export const Api = {
   state: () => api('/v1/state'),
-  register: (payload) => api('/v1/register', { method: 'POST', body: payload }),
-  checkName: (name) => api('/v1/names/check', { method: 'POST', body: { name }, authed: false }),
+  setup: (payload) => api('/v1/setup', { method: 'POST', body: payload }),
+  leaderboard: (fresh = false) => api(`/v1/leaderboard${fresh ? '?fresh=1' : ''}`),
   coinHistory: (limit = 20) => api(`/v1/coins/history?limit=${limit}`),
   changeAvatar: (avatarId) => api('/v1/avatar', { method: 'POST', body: { avatarId } }),
   enter: () => api('/v1/expedition/enter', { method: 'POST', body: {} }),
@@ -73,4 +73,12 @@ export const Api = {
   answer: (expeditionId, attemptId, optionId) => api('/v1/expedition/answer', { method: 'POST', body: { expeditionId, attemptId, optionId } }),
   abandon: (expeditionId) => api('/v1/expedition/abandon', { method: 'POST', body: { expeditionId } }),
   signal: (expeditionId, kind) => api('/v1/expedition/signal', { method: 'POST', body: { expeditionId, kind } }),
+  admin: {
+    list: () => api('/v1/admin/players'),
+    create: (username, password, admin = false) => api('/v1/admin/players', { method: 'POST', body: { username, password, admin } }),
+    check: (username) => api('/v1/admin/players/check', { method: 'POST', body: { username } }),
+    password: (uid, password) => api('/v1/admin/players/password', { method: 'POST', body: { uid, password } }),
+    status: (uid, status) => api('/v1/admin/players/status', { method: 'POST', body: { uid, status } }),
+    remove: (uid) => api('/v1/admin/players/delete', { method: 'POST', body: { uid } }),
+  },
 };

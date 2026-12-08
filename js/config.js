@@ -19,6 +19,10 @@ export const CONFIG = {
     appId: '1:57426326538:web:57ca8e6e41150267535bf3',
   },
 
+  // Usernames are turned into private sign-in addresses on this domain. Must match the Worker's
+  // LOGIN_DOMAIN (by default <project-id>.firebaseapp.com). No email is ever sent to them.
+  loginDomain: 'the-20th-key.firebaseapp.com',
+
   // Optional: reCAPTCHA v3 site key for Firebase App Check (see SETUP.md, step 8). Leave empty to skip.
   appCheckSiteKey: '',
 

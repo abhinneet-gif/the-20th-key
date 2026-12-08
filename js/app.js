@@ -61,6 +61,7 @@ try {
     import('./expeditions.js'),
     import('./tutorial.js'),
     import('./content.js'),
+    import('./leaderboard.js'),
   ]);
 } catch (e) {
   console.error(e);
@@ -70,7 +71,7 @@ try {
   throw e;
 }
 
-const [{ auth, sdk }, { Api }, authUi, lab, story, expeditions, { tutorial }, content] = modules;
+const [{ auth, sdk }, { Api }, authUi, lab, story, expeditions, { tutorial }, content, chronicle] = modules;
 await content.loadContent();
 
 let state = null;
@@ -111,6 +112,7 @@ async function goLab({ greet = false } = {}) {
 }
 
 tutorial.init({ goLab });
+chronicle.initChronicle({ goLab });
 expeditions.initExpeditions({ getState, setState, refresh, goLab });
 lab.initLab({
   getState,
@@ -118,15 +120,16 @@ lab.initLab({
   refresh,
   replayPrologue,
   openKeeper: () => expeditions.openKeeper().catch((e) => whisper(e.message, { bad: true })),
+  openChronicle: () => chronicle.openChronicle(),
   resumeExpedition: (exp) => expeditions.resumeExpedition(exp),
 });
 
 await authUi.initAuthScreens({
-  async onRegistered(s) {
+  async onSetupDone(s) {
     state = s;
-    await story.playPrologue(); // the opening plays automatically only after first registration
+    await story.playPrologue(); // the opening plays automatically only on an explorer's first visit
     await enterLab(s, { greet: false });
-    if (!s.explorer.emailVerified) whisper('Welcome, explorer. We have sent a link to confirm your email.');
+    whisper(`Welcome, ${s.explorer.username}. The Keeper has left you ${s.progress.coins} Gold Coins.`);
     tutorial.labTour();
   },
 });
@@ -136,11 +139,10 @@ document.addEventListener('click', (e) => {
   if (!go) return;
   const where = go.dataset.go;
   if (where === 'landing') showLanding();
-  else authUi.openAuth(where);
+  else authUi.openAuth();
 });
 
 async function route(user) {
-  if (authUi.authFlowBusy()) return; // registration is driving the screens itself
   if (!user) {
     state = null;
     showLanding();
@@ -150,7 +152,18 @@ async function route(user) {
   try {
     const s = await Api.state();
     if (!s.registered) {
-      authUi.openCompleteRegistration();
+      await sdk.signOut(auth);
+      whisper('This account has not been prepared by the Keeper. Ask for a username and password.', { bad: true, ms: 8000 });
+      return;
+    }
+    if (s.explorer.status === 'suspended') {
+      await sdk.signOut(auth);
+      whisper('This explorer has been suspended by the Keeper.', { bad: true, ms: 8000 });
+      return;
+    }
+    if (!s.explorer.setupComplete) {
+      state = s;
+      authUi.openSetup(s);
       return;
     }
     showOffline(false);
@@ -164,7 +177,7 @@ async function route(user) {
     tutorial.labTour();
   } catch (e) {
     if (e.code === 'NETWORK') { showOffline(true); return; }
-    if (e.code === 'UNAUTHENTICATED') { await sdk.signOut(auth); return; }
+    if (e.code === 'UNAUTHENTICATED' || e.code === 'SUSPENDED') { await sdk.signOut(auth); if (e.code === 'SUSPENDED') whisper(e.message, { bad: true, ms: 8000 }); return; }
     whisper(e.message, { bad: true });
     showLanding();
   }
