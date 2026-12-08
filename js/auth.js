@@ -20,7 +20,29 @@ export function loginEmailFor(username) {
   return `${u.toLowerCase().replace(/[ _-]+/g, '-')}@${CONFIG.loginDomain}`;
 }
 
+export function newPasswordProblem(pw, confirm) {
+  if (pw.length < 8) return 'Your new password needs at least 8 characters.';
+  if (pw.length > 100) return 'Your new password can have at most 100 characters.';
+  if (pw !== confirm) return 'The two new passwords do not match.';
+  return null;
+}
+
+/** Changes the signed-in explorer's password. Firebase asks for a recent sign-in first. */
+export async function changeOwnPassword(pw) {
+  try {
+    await sdk.updatePassword(auth.currentUser, pw);
+  } catch (e) {
+    if (e.code === 'auth/requires-recent-login') {
+      const err = new Error('For your safety, sign out and sign in again, then choose your new password.');
+      err.code = e.code;
+      throw err;
+    }
+    throw new Error(authMessage(e));
+  }
+}
+
 const FIREBASE_ERRORS = {
+  'auth/weak-password': 'Choose a stronger password of at least 8 characters.',
   'auth/invalid-email': 'That username is not recognised.',
   'auth/missing-password': 'Enter your password.',
   'auth/invalid-credential': 'That username and password do not match.',
@@ -129,9 +151,17 @@ async function onSetupSubmit(e) {
   err.textContent = '';
   if (!selectedAvatar) { err.textContent = 'Choose an alchemist first.'; return; }
   if (!form.acceptTerms.checked) { err.textContent = 'Accept the Terms of Play and Privacy Policy to continue.'; return; }
+  const newPw = form.newPassword.value;
+  const wantsNewPw = Boolean(newPw || form.confirmPassword.value);
+  if (wantsNewPw) {
+    const problem = newPasswordProblem(newPw, form.confirmPassword.value);
+    if (problem) { err.textContent = problem; form.newPassword.focus(); return; }
+  }
   busy(submit, true);
   try {
+    if (wantsNewPw) await changeOwnPassword(newPw);
     const state = await Api.setup({ avatarId: selectedAvatar, acceptTerms: true });
+    if (wantsNewPw) state.passwordChanged = true;
     await callbacks.onSetupDone(state);
   } catch (ex) {
     err.textContent = ex.message;

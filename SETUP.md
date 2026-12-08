@@ -160,6 +160,8 @@ Keepers are not ranked in the Chronicle. If you also want to play as an explorer
 - **Create an explorer**: type a username, keep or change the generated password, and choose **Create explorer**. Copy the card it shows and send it privately to the explorer.
 - **Create many explorers at once**: one per line, `username,password` (leave the password out to have one generated).
 - **New password**: replaces a forgotten password immediately.
+
+On their first sign-in, explorers may choose their own password instead of yours (optional), and they can change it later in the Explorer's Mirror. If someone forgets theirs, set a new one here.
 - **Suspend / Reinstate**: a suspended explorer cannot sign in and leaves the Chronicle; their progress is kept.
 - **Delete**: removes the account, its progress and its Chronicle entry; the username becomes free again.
 - **Export CSV**: the list of explorers with their progress.

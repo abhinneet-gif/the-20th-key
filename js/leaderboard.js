@@ -55,7 +55,7 @@ export async function renderHomeChronicle(state, { force = false } = {}) {
     const top = b.entries.slice(0, 5);
     let rows = top.map((e) => homeRow(e, b.me)).join('');
     if (mine && !top.some((e) => e.uid === b.me)) rows += `<li class="hc-gap" aria-hidden="true">⋯</li>${homeRow(mine, b.me)}`;
-    box.querySelector('.home-chronicle__list').innerHTML = rows || '<li class="quiet">No explorers yet.</li>';
+    box.querySelector('.home-chronicle__list').innerHTML = rows || '<li class="quiet">No explorers yet. They appear here as soon as the Keeper creates them.</li>';
   } catch (e) {
     box.querySelector('.home-chronicle__me').textContent = 'The Chronicle could not be read just now.';
   }

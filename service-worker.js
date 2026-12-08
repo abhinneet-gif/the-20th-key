@@ -2,7 +2,7 @@
 // Caches only the static shell so the game opens quickly and shows a reconnection screen offline.
 // It never touches API requests: spells, coins and questions are always fetched live.
 
-const VERSION = 'm3-1';
+const VERSION = 'm3-3';
 const SHELL = `t20k-shell-${VERSION}`;
 const ASSETS = [
   './',

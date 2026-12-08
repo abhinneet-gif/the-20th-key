@@ -5,7 +5,7 @@
 import { auth, sdk } from './firebase-config.js';
 import { Api, serverNow } from './api.js';
 import { avatarInfo, avatarSvg } from './avatars.js';
-import { radiogroupKeys } from './auth.js';
+import { changeOwnPassword, newPasswordProblem, radiogroupKeys } from './auth.js';
 import { busy, esc, formatDuration, formatSeconds, formatWhen, whisper } from './ui.js';
 import { ingredient, ingredientIndex, ingredientOrb, keySvg, location as locInfo } from './content.js';
 import { tutorial } from './tutorial.js';
@@ -258,9 +258,37 @@ const PANELS = {
           <dt>Username</dt><dd style="font-family:var(--font-text)">${esc(e.username || e.explorerName)}</dd>
           <dt>Joined</dt><dd style="font-family:var(--font-text)">${esc(formatWhen(e.joinedAtMs))}</dd>
         </dl>
-        <p class="quiet" style="margin-top:1rem">Need a new password? Ask the Keeper who gave you your account.</p>
         <button class="btn btn--ghost" data-action="sign-out">Sign out</button>
+      </section>
+      <section>
+        <h3>Change your password</h3>
+        <form class="mirror-password" novalidate>
+          <label class="field"><span>New password</span><input name="newPassword" type="password" autocomplete="new-password" minlength="8"></label>
+          <label class="field"><span>Type it again</span><input name="confirmPassword" type="password" autocomplete="new-password"></label>
+          <p class="form-error" role="alert"></p>
+          <button class="btn btn--ghost" type="submit">Change password</button>
+        </form>
+        <p class="quiet">Forgotten it? The Keeper can set a new one for you.</p>
       </section>`, (root) => {
+      const pwForm = root.querySelector('.mirror-password');
+      pwForm.addEventListener('submit', async (ev) => {
+        ev.preventDefault();
+        const err = pwForm.querySelector('.form-error');
+        const problem = newPasswordProblem(pwForm.newPassword.value, pwForm.confirmPassword.value);
+        err.textContent = problem || '';
+        if (problem) return;
+        const btn = pwForm.querySelector('[type="submit"]');
+        busy(btn, true);
+        try {
+          await changeOwnPassword(pwForm.newPassword.value);
+          pwForm.reset();
+          whisper('Your password has been changed. Use it next time you sign in.');
+        } catch (ex) {
+          err.textContent = ex.message;
+        } finally {
+          busy(btn, false);
+        }
+      });
       const grid = root.querySelector('.avatar-grid');
       const choose = async (id, focus) => {
         if (id === ctx.getState().explorer.avatarId) return;

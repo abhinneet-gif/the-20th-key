@@ -104,6 +104,22 @@
           <p class="lede">Welcome, <strong class="setup-name"></strong>. Every alchemist walks the jungle with the same gifts. Choose the one who feels like you; you can change later in the Explorer's Mirror.</p>
           <div class="avatar-grid" role="radiogroup" aria-label="Alchemists"></div>
           <p class="avatar-caption" aria-live="polite"></p>
+          <fieldset class="new-password">
+            <legend>Choose your own password <span class="quiet">(optional)</span></legend>
+            <p class="hint">Leave these empty to keep the password the Keeper gave you.</p>
+            <label class="field">
+              <span>New password</span>
+              <span class="password-wrap">
+                <input name="newPassword" type="password" autocomplete="new-password" minlength="8">
+                <button type="button" class="link reveal" data-action="toggle-password" aria-label="Show password">Show</button>
+              </span>
+              <small class="hint">At least 8 characters.</small>
+            </label>
+            <label class="field">
+              <span>Type it again</span>
+              <input name="confirmPassword" type="password" autocomplete="new-password">
+            </label>
+          </fieldset>
           <label class="check">
             <input type="checkbox" name="acceptTerms" required>
             <span>I accept the <a href="terms.html" target="_blank" rel="noopener">Terms of Play</a> and the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</span>

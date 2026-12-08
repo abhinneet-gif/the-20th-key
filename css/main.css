@@ -311,3 +311,7 @@ body.indoors .sky { opacity: 0; transition: opacity 0.6s; }
 .doc h2 { color: var(--gold-bright); font-size: var(--step-1); margin: 2rem 0 0.5rem; }
 .doc .updated { color: var(--parchment-dim); font-style: italic; margin-bottom: 2rem; }
 .doc li { margin-bottom: 0.4rem; }
+
+.new-password { border: 1px solid rgba(201, 162, 75, 0.3); border-radius: var(--radius-s); padding: 0.75rem 1rem 0.25rem; margin: 1rem 0; }
+.new-password legend { font-family: var(--font-display); color: var(--gold-bright); padding: 0 0.4rem; font-size: 0.9rem; }
+.new-password > .hint { display: block; margin-bottom: 0.75rem; }

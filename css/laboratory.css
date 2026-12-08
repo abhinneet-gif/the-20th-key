@@ -198,3 +198,4 @@
   .lab-body { grid-template-columns: 1fr; }
   .home-chronicle { order: -1; margin: 0.25rem auto 0.5rem; width: min(94%, 760px); }
 }
+.home-chronicle__list li.quiet { display: block; padding: 0.25rem 0; }

@@ -129,7 +129,9 @@ await authUi.initAuthScreens({
     state = s;
     await story.playPrologue(); // the opening plays automatically only on an explorer's first visit
     await enterLab(s, { greet: false });
-    whisper(`Welcome, ${s.explorer.username}. The Keeper has left you ${s.progress.coins} Gold Coins.`);
+    whisper(s.passwordChanged
+      ? `Welcome, ${s.explorer.username}. Your new password is set, and the Keeper has left you ${s.progress.coins} Gold Coins.`
+      : `Welcome, ${s.explorer.username}. The Keeper has left you ${s.progress.coins} Gold Coins.`);
     tutorial.labTour();
   },
 });
